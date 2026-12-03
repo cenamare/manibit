@@ -3,191 +3,288 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Evoluzione IA (2022–2026) — Cronistoria illustrata</title>
+<title>Evoluzione IA (2022–2026) — Dalle 7 dita a Riemann</title>
 <style>
   :root {
-    --bg: #070913;
-    --bg-grid: rgba(56, 189, 248, 0.05);
-    --surface: rgba(15, 21, 42, 0.82);
-    --surface-2: rgba(24, 34, 68, 0.9);
-    --border: rgba(99, 102, 241, 0.26);
-    --border-bright: rgba(56, 189, 248, 0.5);
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --cyan: #22d3ee;
-    --purple: #a855f7;
-    --pink: #f43f5e;
-    --emerald: #10b981;
-    --amber: #f59e0b;
+    --bg: #070913; --bg-grid: rgba(56,189,248,.05);
+    --surface: rgba(15,21,42,.82); --surface-2: rgba(24,34,68,.9);
+    --border: rgba(99,102,241,.26); --border-bright: rgba(56,189,248,.5);
+    --text: #f1f5f9; --muted: #94a3b8;
+    --cyan: #22d3ee; --purple: #a855f7; --pink: #f43f5e; --emerald: #10b981; --amber: #f59e0b;
     --shadow: 0 18px 40px -18px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06);
     --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
-    --c-images: #a855f7; --c-video: #f43f5e; --c-chat: #22d3ee; --c-code: #10b981; --c-fails: #f59e0b;
+    --c-images: #a855f7; --c-video: #f43f5e; --c-chat: #22d3ee; --c-code: #10b981; --c-fails: #f59e0b; --c-science: #60a5fa;
   }
   html[data-theme="light"] {
-    --bg: #eef2ff;
-    --bg-grid: rgba(79, 70, 229, 0.06);
-    --surface: rgba(255,255,255,.9);
-    --surface-2: #ffffff;
-    --border: rgba(99,102,241,.22);
-    --border-bright: rgba(79,70,229,.45);
-    --text: #0f172a;
-    --muted: #475569;
+    --bg: #eef2ff; --bg-grid: rgba(79,70,229,.06);
+    --surface: rgba(255,255,255,.9); --surface-2: #fff;
+    --border: rgba(99,102,241,.22); --border-bright: rgba(79,70,229,.45);
+    --text: #0f172a; --muted: #475569;
     --cyan: #0284c7; --purple: #7e22ce; --pink: #e11d48; --emerald: #059669; --amber: #b45309;
     --shadow: 0 16px 36px -16px rgba(30,41,59,.18), inset 0 1px 0 rgba(255,255,255,.9);
-    --c-images: #7e22ce; --c-video: #e11d48; --c-chat: #0284c7; --c-code: #059669; --c-fails: #b45309;
+    --c-images: #7e22ce; --c-video: #e11d48; --c-chat: #0284c7; --c-code: #059669; --c-fails: #b45309; --c-science: #2563eb;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--sans);
-    background-color: var(--bg);
-    background-image:
-      radial-gradient(circle at 12% 8%, rgba(168,85,247,.16), transparent 36%),
-      radial-gradient(circle at 88% 18%, rgba(34,211,238,.14), transparent 38%),
-      linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-    background-attachment: fixed;
-    color: var(--text);
-    line-height: 1.55;
-    padding-bottom: 5rem;
-  }
+  body { font-family: var(--sans); background-color: var(--bg);
+    background-image: radial-gradient(circle at 12% 8%, rgba(168,85,247,.16), transparent 36%), radial-gradient(circle at 88% 18%, rgba(34,211,238,.14), transparent 38%), linear-gradient(to right, var(--bg-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px; background-attachment: fixed;
+    color: var(--text); line-height: 1.55; padding-bottom: 5rem; }
   .container { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+  a { color: var(--cyan); }
 
-  /* HUD */
-  .hud { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-         background: rgba(7,9,19,.8); border-bottom: 1px solid var(--border); }
-  html[data-theme="light"] .hud { background: rgba(238,242,255,.85); }
-  .hud-inner { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; padding: .7rem 0; }
-  .brand { font-family: var(--mono); font-weight: 700; font-size: .9rem; letter-spacing: .04em; color: var(--cyan); display: flex; gap: .55rem; align-items: center; }
+  /* Header */
+  .hud { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(7,9,19,.82); border-bottom: 1px solid var(--border); }
+  html[data-theme="light"] .hud { background: rgba(238,242,255,.88); }
+  .hud-inner { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; padding: .65rem 0; }
+  .brand { font-family: var(--mono); font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--cyan); display: flex; gap: .55rem; align-items: center; text-decoration: none; }
   .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
-  .hud-controls { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
-  .search { background: var(--surface); border: 1px solid var(--border-bright); color: var(--text); padding: .5rem .85rem;
-            border-radius: 10px; font-family: var(--mono); font-size: .82rem; width: 230px; outline: none; }
-  .search:focus { border-color: var(--cyan); box-shadow: 0 0 22px rgba(34,211,238,.25); }
-  .btn { background: var(--surface); border: 1px solid var(--border-bright); color: var(--text); padding: .48rem .85rem;
-         border-radius: 10px; font-family: var(--mono); font-size: .8rem; cursor: pointer; }
-
-  /* Timeline strip */
-  .tl-wrap { border-top: 1px solid var(--border); padding: .45rem 0 .55rem; }
-  .tl { display: flex; align-items: center; gap: .35rem; overflow-x: auto; scrollbar-width: thin; padding-bottom: 2px; }
-  .tl-year { font-family: var(--mono); font-size: .72rem; font-weight: 700; color: var(--muted); padding: 0 .35rem 0 .6rem;
-             border-left: 1px solid var(--border); white-space: nowrap; }
-  .tl-year:first-child { border-left: none; padding-left: 0; }
-  .tl-dot { width: 26px; height: 26px; flex: 0 0 26px; border-radius: 50%; border: 2px solid var(--c); background: transparent;
-            cursor: pointer; display: grid; place-items: center; font-size: .62rem; font-family: var(--mono); color: var(--text);
-            transition: transform .15s, background .15s; }
-  .tl-dot:hover, .tl-dot.on { background: var(--c); color: #fff; transform: scale(1.12); }
-  .tl-dot.off { opacity: .2; }
+  .nav { display: flex; gap: .3rem; flex-wrap: wrap; align-items: center; }
+  .nav a { font-family: var(--mono); font-size: .78rem; text-decoration: none; color: var(--text); padding: .4rem .7rem; border-radius: 8px; border: 1px solid transparent; }
+  .nav a:hover { border-color: var(--border-bright); }
+  .btn { background: var(--surface); border: 1px solid var(--border-bright); color: var(--text); padding: .42rem .8rem; border-radius: 9px; font-family: var(--mono); font-size: .78rem; cursor: pointer; }
 
   /* Hero */
-  .hero { padding: 3rem 0 1.8rem; text-align: center; }
-  .badge { display: inline-block; font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
-           padding: .35rem .9rem; border-radius: 999px; border: 1px solid var(--border-bright); color: var(--cyan); margin-bottom: 1rem; }
-  .hero h1 { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -.025em; margin-bottom: .9rem;
-             background: linear-gradient(120deg, var(--cyan), var(--purple) 52%, var(--pink)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero p { max-width: 760px; margin: 0 auto; color: var(--muted); font-size: 1.05rem; }
-  .hero .note { font-size: .82rem; margin-top: .9rem; font-family: var(--mono); opacity: .85; }
+  .hero { padding: 3rem 0 1.5rem; text-align: center; }
+  .badge { display: inline-block; font-family: var(--mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; padding: .35rem .9rem; border-radius: 999px; border: 1px solid var(--border-bright); color: var(--cyan); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -.025em; margin-bottom: .9rem; background: linear-gradient(120deg, var(--cyan), var(--purple) 52%, var(--pink)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { max-width: 780px; margin: 0 auto; color: var(--muted); font-size: 1.05rem; }
+  .hero .note { font-size: .8rem; margin-top: .9rem; font-family: var(--mono); opacity: .85; }
+  .hero-cmp { max-width: 760px; margin: 1.8rem auto 0; }
 
-  /* Before / after */
-  .section-title { font-family: var(--mono); font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; color: var(--purple); margin: 1.6rem 0 .9rem; }
-  .ba-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-  .ba { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: .8rem; box-shadow: var(--shadow); }
-  .ba-pics { display: grid; grid-template-columns: 1fr auto 1fr; gap: .4rem; align-items: center; }
-  .ba-pics .pic { border-radius: 10px; overflow: hidden; aspect-ratio: 16/10; border: 1px solid var(--border); }
-  .ba-pics .pic svg { width: 100%; height: 100%; display: block; }
-  .ba-arrow { font-family: var(--mono); color: var(--cyan); font-weight: 700; }
-  .ba h3 { font-size: 1rem; margin: .6rem 0 .15rem; }
-  .ba p { font-size: .83rem; color: var(--muted); }
-  .ba .yrs { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .7rem; color: var(--muted); margin-top: .3rem; }
+  /* Section heads */
+  .sec { margin-top: 3.5rem; scroll-margin-top: 80px; }
+  .sec-head { border-bottom: 1px solid var(--border-bright); padding-bottom: .9rem; margin-bottom: 1.4rem; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: end; }
+  .sec-kicker { font-family: var(--mono); font-size: .8rem; font-weight: 700; letter-spacing: .1em; color: var(--cyan); text-transform: uppercase; }
+  .sec-head h2 { font-size: clamp(1.5rem, 3.2vw, 2.2rem); font-weight: 800; line-height: 1.15; }
+  .sec-head p { color: var(--muted); max-width: 700px; font-size: .97rem; margin-top: .45rem; }
+  .sec-big { font-family: var(--mono); font-weight: 800; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1; opacity: .14; }
 
-  /* Filters */
-  .filters { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: 2.2rem 0 1.4rem; }
+  /* Compare slider */
+  .cmp { position: relative; aspect-ratio: 16/10; border-radius: 16px; overflow: hidden; border: 1px solid var(--border-bright); background: #05070f; --x: 50%; user-select: none; touch-action: pan-y; }
+  .cmp svg { width: 100%; height: 100%; display: block; }
+  .cmp-b, .cmp-a { position: absolute; inset: 0; }
+  .cmp-a { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+  .cmp-line { position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; background: #fff; transform: translateX(-50%); box-shadow: 0 0 14px rgba(0,0,0,.6); pointer-events: none; }
+  .cmp-line::after { content: "⇆"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #111; display: grid; place-items: center; font-weight: 800; font-size: 18px; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+  .cmp-tag { position: absolute; bottom: .55rem; font-family: var(--mono); font-size: .74rem; font-weight: 800; padding: .18rem .5rem; border-radius: 6px; background: rgba(0,0,0,.65); color: #fff; pointer-events: none; }
+  .cmp-tag.l { left: .55rem; color: #fca5a5; } .cmp-tag.r { right: .55rem; color: #6ee7b7; }
+  .cmp input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+  .cmp-hint { font-family: var(--mono); font-size: .72rem; color: var(--muted); text-align: center; margin-top: .4rem; }
+
+  /* Duels */
+  .duel { display: grid; grid-template-columns: 1.05fr 1fr; gap: 1.5rem; align-items: start; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 1.3rem; box-shadow: var(--shadow); margin-bottom: 1.4rem; scroll-margin-top: 80px; }
+  .duel:nth-child(even) { grid-template-columns: 1fr 1.05fr; }
+  .duel:nth-child(even) .duel-media { order: 2; }
+  @media (max-width: 860px) { .duel, .duel:nth-child(even) { grid-template-columns: 1fr; } .duel:nth-child(even) .duel-media { order: 0; } }
+  .duel-kicker { font-family: var(--mono); font-size: .74rem; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: .08em; }
+  .duel h3 { font-size: 1.45rem; line-height: 1.2; margin: .2rem 0 .8rem; }
+  .ta { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  @media (max-width: 520px) { .ta { grid-template-columns: 1fr; } }
+  .ta div { border-radius: 12px; padding: .7rem .8rem; font-size: .88rem; }
+  .ta b { display: block; font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .25rem; }
+  .ta .then { background: rgba(244,63,94,.08); border: 1px solid rgba(244,63,94,.3); }
+  .ta .then b { color: var(--pink); }
+  .ta .now { background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.32); }
+  .ta .now b { color: var(--emerald); }
+  .steps { list-style: none; margin: 1rem 0 .6rem; position: relative; padding-left: 1.1rem; }
+  .steps::before { content: ""; position: absolute; left: .32rem; top: .4rem; bottom: .4rem; width: 2px; background: linear-gradient(var(--pink), var(--amber), var(--emerald)); border-radius: 2px; }
+  .steps li { position: relative; font-size: .84rem; color: var(--muted); padding: .18rem 0; }
+  .steps li::before { content: ""; position: absolute; left: -1.03rem; top: .55rem; width: 10px; height: 10px; border-radius: 50%; background: var(--surface-2); border: 2px solid var(--cyan); }
+  .steps li span { font-family: var(--mono); font-size: .72rem; font-weight: 700; color: var(--text); margin-right: .35rem; }
+  .links { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .link { text-decoration: none; font-family: var(--mono); font-size: .74rem; font-weight: 600; color: var(--cyan); border: 1px solid var(--border-bright); padding: .35rem .6rem; border-radius: 8px; }
+  .link:hover { background: var(--cyan); color: #fff; }
+
+  /* Wow cards */
+  .wow-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.2rem; }
+  .wow { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .wow.feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; }
+  @media (max-width: 860px) { .wow.feature { grid-template-columns: 1fr; } }
+  .wow .thumb { aspect-ratio: 16/10; border-bottom: 1px solid var(--border); background: #05070f; }
+  .wow.feature .thumb { aspect-ratio: auto; min-height: 280px; border-bottom: none; border-right: 1px solid var(--border); }
+  .wow .thumb svg { width: 100%; height: 100%; display: block; }
+  .wow .body { padding: 1rem 1.15rem 1.15rem; display: flex; flex-direction: column; gap: .55rem; flex: 1; }
+  .wow .date { font-family: var(--mono); font-size: .74rem; font-weight: 700; color: var(--amber); text-transform: uppercase; }
+  .wow h3 { font-size: 1.15rem; line-height: 1.25; }
+  .wow.feature h3 { font-size: 1.5rem; }
+  .wow p { font-size: .9rem; color: var(--muted); }
+  .think { font-size: .84rem; padding: .55rem .75rem; border-radius: 10px; background: rgba(168,85,247,.09); border-left: 3px solid var(--purple); }
+  .think b { font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--purple); display: block; }
+  .caveat { font-size: .8rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: .5rem; }
+
+  .hero-map { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; margin-top: 1.4rem !important; }
+  .hero-map a { text-decoration: none; color: var(--text); font-size: .9rem; padding: .55rem .9rem; border-radius: 12px; border: 1px solid var(--border-bright); background: var(--surface); }
+  .hero-map a:hover { border-color: var(--cyan); }
+  .hero-map b { font-family: var(--mono); color: var(--cyan); margin-right: .35rem; }
+  .part-title { font-family: var(--mono); font-size: .95rem; letter-spacing: .04em; text-transform: uppercase; color: var(--purple); margin: 1.6rem 0 1rem; scroll-margin-top: 140px; display: flex; align-items: center; gap: .6rem; }
+  .part-title span { background: var(--purple); color: #fff; border-radius: 8px; padding: .15rem .5rem; font-size: .8rem; }
+  .bridge { position: relative; margin: 2.4rem 0 1rem; padding: 1.1rem 1.3rem; border-radius: 18px; background: linear-gradient(135deg, rgba(34,211,238,.08), rgba(168,85,247,.1)); border: 1px dashed var(--border-bright); }
+  .bridge p { font-size: .95rem; color: var(--text); max-width: 900px; }
+  .bridge b { color: var(--cyan); }
+  .titem.off-item, .tline .titem[hidden] { display: none; }
+  /* KPIs */
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .9rem; margin-bottom: 2rem; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1rem 1.1rem; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .kpi::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--cyan), var(--purple)); }
+  .kpi .v { font-size: 1.9rem; font-weight: 800; line-height: 1.1; color: var(--cyan); }
+  .kpi .l { font-size: .86rem; margin-top: .25rem; }
+  .kpi .s { font-family: var(--mono); font-size: .7rem; color: var(--muted); margin-top: .35rem; }
+
+  /* Vertical timeline (single column, dates in the gutter) */
+  .tline { position: relative; padding: .3rem 0 .5rem; --gut: 150px; }
+  .tline::before { content: ""; position: absolute; left: calc(var(--gut) + 1.1rem); top: 0; bottom: 0; width: 3px; transform: translateX(-50%); background: linear-gradient(var(--cyan), var(--purple), var(--pink)); border-radius: 3px; opacity: .7; }
+  .tyear { position: relative; z-index: 1; width: max-content; margin: .4rem 0 1.1rem calc(var(--gut) + 1.1rem); transform: translateX(-50%); font-family: var(--mono); font-weight: 800; font-size: .9rem; padding: .3rem .9rem; border-radius: 999px; background: var(--bg); border: 2px solid var(--purple); color: var(--text); }
+  .titem { position: relative; display: grid; scroll-margin-top: 150px; grid-template-columns: var(--gut) 1fr; column-gap: 2.2rem; margin-bottom: 1.1rem; }
+  .tgutter { text-align: right; padding-top: 1rem; }
+  .tgutter .tdate { font-size: .8rem; line-height: 1.3; display: block; }
+  .tnum { display: inline-block; margin-top: .3rem; font-family: var(--mono); font-size: .68rem; font-weight: 700; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: .05rem .4rem; }
+  .titem::before { content: ""; position: absolute; left: calc(var(--gut) + 1.1rem); top: 1.05rem; transform: translateX(-50%); width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--tc, var(--cyan)); z-index: 1; }
+  .tcard { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); display: grid; grid-template-columns: minmax(220px, 34%) 1fr; align-items: start; transition: border-color .2s, transform .2s; }
+  .tcard:hover { border-color: var(--tc); transform: translateX(3px); }
+  .tcard .thumb { margin: .75rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #05070f; }
+  .tcard .thumb svg { width: 100%; display: block; }
+  .tcard .body { padding: .85rem 1.1rem 1rem .3rem; display: flex; flex-direction: column; gap: .4rem; }
+  .tmeta { display: flex; justify-content: space-between; gap: .5rem; align-items: center; }
+  .tdate { font-family: var(--mono); font-size: .72rem; font-weight: 800; color: var(--amber); text-transform: uppercase; }
+  .tmeta .tdate { display: none; }
+  .ttag { font-family: var(--mono); font-size: .62rem; text-transform: uppercase; padding: .1rem .45rem; border-radius: 6px; border: 1px solid var(--tc); color: var(--tc); white-space: nowrap; }
+  .tcard h3 { font-size: 1.08rem; line-height: 1.25; }
+  .tcard p { font-size: .88rem; color: var(--muted); }
+  .tcard .but { font-size: .8rem; padding: .4rem .6rem; border-radius: 9px; background: rgba(245,158,11,.08); border-left: 3px solid var(--amber); }
+  .tcard .but b { font-family: var(--mono); font-size: .66rem; text-transform: uppercase; color: var(--amber); margin-right: .3rem; }
+  .tcard .link { align-self: flex-start; }
+  @media (max-width: 760px) {
+    .tline { --gut: 0px; }
+    .tline::before { left: 10px; transform: none; }
+    .tyear { margin-left: 0; transform: none; }
+    .titem { grid-template-columns: 1fr; margin-left: 1.9rem; }
+    .titem::before { left: calc(-1.9rem + 11px); }
+    .tgutter { display: none; }
+    .tmeta .tdate { display: inline; }
+    .tcard { grid-template-columns: 1fr; }
+    .tcard .body { padding: 0 1rem 1rem; }
+  }
+  .finale { margin-top: 1.2rem; }
+
+  /* Questions */
+  .q-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.1rem; }
+  .q { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.15rem; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .q::before { content: "?"; position: absolute; right: .6rem; top: -1.4rem; font-size: 7rem; font-weight: 800; color: var(--purple); opacity: .1; line-height: 1; }
+  .q h3 { font-size: 1.12rem; line-height: 1.3; margin-bottom: .45rem; padding-right: 2.5rem; }
+  .q .fact { font-size: .82rem; color: var(--muted); font-family: var(--mono); margin-bottom: .7rem; }
+  .q .sides { display: grid; gap: .45rem; }
+  .q .sides div { font-size: .86rem; padding: .5rem .65rem; border-radius: 10px; background: rgba(34,211,238,.06); border: 1px solid var(--border); }
+  .q .sides b { font-family: var(--mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--cyan); display: block; }
+
+  /* Archive (from v4) */
+  .tl-wrap { position: sticky; top: 52px; z-index: 20; background: var(--bg); padding: .5rem 0; border-bottom: 1px solid var(--border); margin-bottom: 1rem; }
+  .tl { display: flex; align-items: center; gap: .35rem; overflow-x: auto; scrollbar-width: thin; padding-bottom: 2px; }
+  .tl-year { font-family: var(--mono); font-size: .72rem; font-weight: 700; color: var(--muted); padding: 0 .35rem 0 .6rem; border-left: 1px solid var(--border); white-space: nowrap; }
+  .tl-year:first-child { border-left: none; padding-left: 0; }
+  .tl-dot { width: 26px; height: 26px; flex: 0 0 26px; border-radius: 50%; border: 2px solid var(--c); background: transparent; cursor: pointer; display: grid; place-items: center; font-size: .62rem; font-family: var(--mono); color: var(--text); transition: transform .15s, background .15s; }
+  .tl-dot:hover, .tl-dot.on { background: var(--c); color: #fff; transform: scale(1.12); }
+  .tl-dot.off { opacity: .2; }
+  .filters { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .4rem 0 1rem; }
   .filters span { font-family: var(--mono); font-size: .78rem; color: var(--muted); margin-right: .2rem; }
-  .f { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: .45rem .9rem; border-radius: 999px;
-       font-family: var(--mono); font-size: .78rem; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }
+  .f { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: .42rem .85rem; border-radius: 999px; font-family: var(--mono); font-size: .76rem; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }
   .f i { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--cyan)); display: inline-block; }
   .f.active { background: linear-gradient(135deg, var(--cyan), var(--purple)); color: #fff; border-color: transparent; }
-
-  /* Eras */
-  .era { margin-bottom: 3.2rem; scroll-margin-top: 120px; }
-  .era-head { display: grid; grid-template-columns: 1fr auto; gap: 1.2rem; align-items: end;
-              border-bottom: 1px solid var(--border-bright); padding-bottom: .9rem; margin-bottom: 1.3rem; }
-  .era-num { font-family: var(--mono); font-size: .8rem; font-weight: 700; letter-spacing: .1em; color: var(--cyan); text-transform: uppercase; }
-  .era-head h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; line-height: 1.15; }
-  .era-head p { color: var(--muted); max-width: 640px; font-size: .95rem; margin-top: .45rem; }
-  .era-year-big { font-family: var(--mono); font-weight: 800; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1; opacity: .14; }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
-          display: flex; flex-direction: column; transition: transform .2s, border-color .2s, box-shadow .2s; scroll-margin-top: 130px; }
-  .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 0 0 1px var(--c), var(--shadow); }
+  .search { background: var(--surface); border: 1px solid var(--border-bright); color: var(--text); padding: .45rem .8rem; border-radius: 10px; font-family: var(--mono); font-size: .8rem; width: 220px; outline: none; margin-left: auto; }
+  .era { margin-bottom: 2.6rem; scroll-margin-top: 130px; }
+  .era-head { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: end; border-bottom: 1px solid var(--border); padding-bottom: .7rem; margin-bottom: 1.1rem; }
+  .era-num { font-family: var(--mono); font-size: .74rem; font-weight: 700; letter-spacing: .1em; color: var(--cyan); text-transform: uppercase; }
+  .era-head h2 { font-size: clamp(1.15rem, 2.4vw, 1.5rem); font-weight: 800; line-height: 1.2; }
+  .era-head p { color: var(--muted); max-width: 640px; font-size: .9rem; margin-top: .3rem; }
+  .era-year-big { font-family: var(--mono); font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1; opacity: .14; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.1rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform .2s, border-color .2s, box-shadow .2s; scroll-margin-top: 150px; }
+  .card:hover { transform: translateY(-3px); border-color: var(--c); box-shadow: 0 0 0 1px var(--c), var(--shadow); }
   .card.flash { animation: flash 1.4s ease; }
   @keyframes flash { 0%,100% { box-shadow: var(--shadow); } 30% { box-shadow: 0 0 0 3px var(--c), 0 0 40px var(--c); } }
-  .thumb { aspect-ratio: 16/10; position: relative; border-bottom: 1px solid var(--border); background: #05070f; }
-  .thumb svg { width: 100%; height: 100%; display: block; }
-  .thumb .num { position: absolute; top: .55rem; left: .55rem; font-family: var(--mono); font-size: .7rem; font-weight: 700;
-                background: rgba(0,0,0,.55); color: #fff; padding: .15rem .45rem; border-radius: 6px; }
-  .body { padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: .55rem; flex: 1; }
+  .card .thumb { aspect-ratio: 16/10; position: relative; border-bottom: 1px solid var(--border); background: #05070f; }
+  .card .thumb svg { width: 100%; height: 100%; display: block; }
+  .card .num { position: absolute; top: .5rem; left: .5rem; font-family: var(--mono); font-size: .68rem; font-weight: 700; background: rgba(0,0,0,.55); color: #fff; padding: .12rem .42rem; border-radius: 6px; }
+  .card .body { padding: .9rem 1rem 1rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
   .meta { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
-  .date { font-family: var(--mono); font-size: .74rem; font-weight: 700; color: var(--amber); text-transform: uppercase; }
+  .card .date { font-family: var(--mono); font-size: .72rem; font-weight: 700; color: var(--amber); text-transform: uppercase; }
   .chips { display: flex; gap: .3rem; flex-wrap: wrap; justify-content: flex-end; }
-  .chip { font-family: var(--mono); font-size: .64rem; text-transform: uppercase; padding: .12rem .45rem; border-radius: 6px;
-          border: 1px solid var(--cc); color: var(--cc); }
-  .card h3 { font-size: 1.08rem; line-height: 1.28; }
-  .card p { font-size: .9rem; color: var(--muted); }
-  .leap { font-family: var(--mono); font-size: .76rem; padding: .5rem .7rem; border-radius: 10px; background: rgba(34,211,238,.08);
-          border-left: 3px solid var(--cyan); margin-top: auto; }
-  .link { align-self: flex-start; text-decoration: none; font-family: var(--mono); font-size: .78rem; font-weight: 600; color: var(--cyan);
-          border: 1px solid var(--border-bright); padding: .45rem .75rem; border-radius: 9px; }
-  .link:hover { background: var(--cyan); color: #fff; }
-  .empty { display: none; text-align: center; padding: 3rem 1rem; border: 1px dashed var(--border-bright); border-radius: 18px;
-           font-family: var(--mono); color: var(--muted); }
-  footer { color: var(--muted); font-size: .8rem; font-family: var(--mono); text-align: center; margin-top: 2rem; }
-  @media (max-width: 560px) { .hud-controls { width: 100%; flex-wrap: nowrap; } .search { flex: 1; width: auto; min-width: 0; } .hud-inner { padding: .5rem 0; gap: .45rem; } .brand { font-size: .8rem; } }
+  .chip { font-family: var(--mono); font-size: .62rem; text-transform: uppercase; padding: .1rem .42rem; border-radius: 6px; border: 1px solid var(--cc); color: var(--cc); }
+  .card h3 { font-size: 1.02rem; line-height: 1.28; }
+  .card p { font-size: .86rem; color: var(--muted); }
+  .leap { font-family: var(--mono); font-size: .74rem; padding: .45rem .65rem; border-radius: 10px; background: rgba(34,211,238,.08); border-left: 3px solid var(--cyan); margin-top: auto; }
+  .card .link { align-self: flex-start; }
+  .empty { display: none; text-align: center; padding: 3rem 1rem; border: 1px dashed var(--border-bright); border-radius: 18px; font-family: var(--mono); color: var(--muted); }
+  footer { color: var(--muted); font-size: .78rem; font-family: var(--mono); text-align: center; margin-top: 2.5rem; line-height: 1.7; }
+  @media (max-width: 640px) { .nav a { padding: .3rem .45rem; font-size: .72rem; } .brand span.t { display: none; } .search { width: 100%; margin-left: 0; } .sec-big { display: none; } .tl-wrap { top: 92px; } }
 </style>
 </head>
 <body>
 
 <header class="hud">
-  <div class="container">
-    <div class="hud-inner">
-      <div class="brand"><span class="dot"></span>AI.EVOLUTION // 2022→2026</div>
-      <div class="hud-controls">
-        <input class="search" id="q" type="search" placeholder="Cerca: spaghetti, colla, papa…" aria-label="Cerca nei casi">
-        <button class="btn" id="theme" type="button">☀ Chiaro</button>
-      </div>
-    </div>
-    <div class="tl-wrap"><nav class="tl" id="tl" aria-label="Linea del tempo dei casi"></nav></div>
+  <div class="container hud-inner">
+    <a class="brand" href="#top"><span class="dot"></span><span class="t">AI.EVOLUTION // </span>2022→2026</a>
+    <nav class="nav" aria-label="Sezioni">
+      <a href="#cronaca">Cronaca</a>
+      <a href="#oggi">Oggi</a>
+      <a href="#confronti">Confronti</a>
+      <a href="#domande">Domande</a>
+      <button class="btn" id="theme" type="button">☀</button>
+    </nav>
   </div>
 </header>
 
-<main class="container">
+<main class="container" id="top">
   <section class="hero">
-    <div class="badge">48 mesi · 24 casi · 1 sola parola: assurdo</div>
-    <h1>L'assurda corsa dell'IA in 4 anni</h1>
-    <p>Dalle mani con sette dita e dalle scritte in alfabeto alieno ai video con il sonoro, passando per un papa in piumino, una pizza alla colla e un'auto venduta a un dollaro. Ogni caso ha la sua illustrazione: clicca sui pallini in alto per saltare da un caso all'altro.</p>
-    <p class="note">Le illustrazioni sono ricostruzioni ironiche disegnate per questa pagina, non le immagini originali: per vedere quelle vere segui i link di ogni scheda.</p>
+    <div class="badge">2022 → 2026 · 44 tappe · 6 confronti · 8 domande</div>
+    <h1>Dalle 7 dita all'ipotesi di Riemann</h1>
+    <p>Nel 2022 l'IA non sapeva contare le dita né scrivere "caffè". A novembre 2026 un matematico, lavorando con un'IA, ha pubblicato una dimostrazione di uno dei problemi più famosi della matematica. In mezzo ci sono figuracce memorabili, salti che fanno girare la testa e un ultimo anno e mezzo in cui l'IA è entrata ovunque: nei laboratori, nelle aziende, nelle strade.</p>
+    <p class="hero-map"><a href="#cronaca"><b>1</b> La cronaca, dal 2022 a oggi</a><a href="#confronti"><b>2</b> Allora / adesso</a><a href="#domande"><b>3</b> Le domande aperte</a></p>
+    <p class="note">Le illustrazioni sono ricostruzioni disegnate per questa pagina, non le immagini originali: per quelle vere segui i link.</p>
   </section>
 
-  <h2 class="section-title">// Prima → Oggi: quattro salti in un colpo d'occhio</h2>
-  <section class="ba-grid" id="ba"></section>
+  <section class="sec" id="cronaca">
+    <div class="sec-head"><div><div class="sec-kicker">Parte 1 · La cronaca</div><h2>Quattro anni, mese per mese</h2><p>Una sola linea, dalle prime figuracce all'IA ovunque. I pallini qui sotto sono tutte le tappe: cliccane uno per saltarci, filtra per tipo o cerca una parola.</p></div><div class="sec-big">44</div></div>
+    <div class="tl-wrap"><nav class="tl" id="tl" aria-label="Linea del tempo delle tappe"></nav></div>
+    <div class="filters" id="filters">
+      <span>FILTRA:</span>
+      <button class="f active" data-f="all">Tutti</button>
+      <button class="f" data-f="images" style="--c:var(--c-images)"><i></i>Immagini</button>
+      <button class="f" data-f="video" style="--c:var(--c-video)"><i></i>Video</button>
+      <button class="f" data-f="chat" style="--c:var(--c-chat)"><i></i>Chatbot e agenti</button>
+      <button class="f" data-f="code" style="--c:var(--c-code)"><i></i>Codice</button>
+      <button class="f" data-f="science" style="--c:var(--c-science)"><i></i>Scienza</button>
+      <button class="f" data-f="fails" style="--c:var(--c-fails)"><i></i>Figuracce</button>
+      <input class="search" id="q" type="search" placeholder="Cerca: colla, papa, Erdős…" aria-label="Cerca nelle tappe">
+    </div>
+    <div class="empty" id="empty">Nessuna tappa con questi criteri. Prova un altro filtro o un'altra parola.</div>
 
-  <div class="filters" id="filters">
-    <span>FILTRA:</span>
-    <button class="f active" data-f="all">Tutti</button>
-    <button class="f" data-f="images" style="--c:var(--c-images)"><i></i>Immagini & testi</button>
-    <button class="f" data-f="video" style="--c:var(--c-video)"><i></i>Video & audio</button>
-    <button class="f" data-f="chat" style="--c:var(--c-chat)"><i></i>Chatbot</button>
-    <button class="f" data-f="code" style="--c:var(--c-code)"><i></i>Programmazione</button>
-    <button class="f" data-f="fails" style="--c:var(--c-fails)"><i></i>Figuracce</button>
-  </div>
-  <div class="empty" id="empty">Nessun caso con questi criteri. Prova un altro filtro o un'altra parola.</div>
+    <h3 class="part-title"><span>1A</span> Gli inizi · giugno 2022 – agosto 2025</h3>
+    <div id="eras"></div>
 
-  <div id="eras"></div>
+    <div class="bridge" id="bridge">
+      <div class="bridge-line"></div>
+      <p><b>Un gradino ad agosto 2025?</b> No: la curva è continua, e il taglio qui è solo per leggere meglio. Cambia però il tipo di notizie. Fino a metà 2025 fanno notizia soprattutto le figuracce e i primati da laboratorio. Da lì in poi contano gli agenti che lavorano per ore o giorni, l'IA usata ogni giorno da centinaia di milioni di persone e i risultati di ricerca controllati dagli esperti.</p>
+    </div>
 
-  <footer>Casi verificati sulle fonti linkate · aggiornato a dicembre 2026</footer>
+    <h3 class="part-title" id="oggi"><span>1B</span> L'IA ovunque · settembre 2025 – dicembre 2026</h3>
+    <div class="kpis" id="kpis"></div>
+    <div class="tline" id="tline"></div>
+    <div class="finale" id="finale"></div>
+  </section>
+
+  <section class="sec" id="confronti">
+    <div class="sec-head"><div><div class="sec-kicker">Parte 2 · Allora / Adesso</div><h2>Sei confronti, stesso compito, quattro anni dopo</h2><p>Per ogni ambito: com'era, com'è, e le tappe in mezzo. Trascina la maniglia bianca sull'immagine.</p></div><div class="sec-big">⇆</div></div>
+    <div id="duels"></div>
+  </section>
+
+  <section class="sec" id="domande">
+    <div class="sec-head"><div><div class="sec-kicker">Parte 3 · Quel che verrà</div><h2>Otto domande senza risposta (per ora)</h2><p>Nessuna previsione: per ogni domanda, il fatto da cui nasce e le due posizioni che si sentono più spesso. Buone per una discussione in classe o al bar.</p></div><div class="sec-big">?</div></div>
+    <div class="q-grid" id="questions"></div>
+  </section>
+
+  <footer>Fatti verificati sulle fonti linkate · aggiornato al 3 dicembre 2026<br>Nota di trasparenza: diversi risultati citati (Riemann, Jacobiano, S⁶, Mythos, il compilatore, Project Vend) vengono da Anthropic, la stessa azienda che sviluppa Claude, l'assistente con cui è stata scritta questa pagina.</footer>
 </main>
 
 <script>
@@ -438,12 +535,438 @@ const ART = {
   },
 };
 
+
+/* ---------- New illustrations (v5) ---------- */
+ART.handHD = () => handSVG('hhd', 5)
+  .replace('5 dita · Midjourney v5', '● REC   4K   nessun dito di troppo')
+  .replace('</svg>', `<g stroke="#fff" stroke-width="3" fill="none" opacity=".85"><path d="M18 40 v-22 h22"/><path d="M280 18 h22 v22"/><path d="M302 160 v22 h-22"/><path d="M40 182 h-22 v-22"/></g><rect x="128" y="70" width="64" height="64" fill="none" stroke="#fde047" stroke-width="2" opacity=".8"/></svg>`);
+
+ART.infographic = () => S(BG('info', '#e0f2fe', '#f0f9ff') +
+  `<text x="160" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="#0c4a6e" letter-spacing="1">IL CICLO DELL'ACQUA</text>
+   <circle cx="286" cy="50" r="16" fill="#fbbf24"/><g stroke="#fbbf24" stroke-width="2.5">${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<line x1="${(286+21*Math.cos(r)).toFixed(1)}" y1="${(50+21*Math.sin(r)).toFixed(1)}" x2="${(286+27*Math.cos(r)).toFixed(1)}" y2="${(50+27*Math.sin(r)).toFixed(1)}"/>`}).join('')}</g>
+   <rect x="150" y="150" width="170" height="50" fill="#38bdf8"/><path d="M150 158 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#e0f2fe" stroke-width="2" fill="none"/>
+   <polygon points="0,200 0,150 70,62 150,160 150,200" fill="#64748b"/><polygon points="52,86 70,62 88,86 78,82 70,90 62,82" fill="#f8fafc"/>
+   <path d="M96 160 q20 10 30 22 q14 14 30 10" stroke="#38bdf8" stroke-width="5" fill="none"/>
+   <g fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"><ellipse cx="128" cy="58" rx="30" ry="15"/><ellipse cx="152" cy="50" rx="24" ry="16"/><ellipse cx="172" cy="60" rx="22" ry="13"/></g>
+   <g stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round">${[0,1,2,3,4].map(i=>`<line x1="${112+i*12}" y1="${80+(i%2)*4}" x2="${104+i*12}" y2="${96+(i%2)*4}"/>`).join('')}</g>
+   <path d="M236 146 C 246 120, 236 96, 196 72" stroke="#0369a1" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/><polygon points="196,72 206,72 200,80" fill="#0369a1"/>
+   ${[['1 Evaporazione',224,124],['2 Condensazione',174,90],['3 Precipitazione',70,114],['4 Ruscellamento',96,186]].map(([t,x,y])=>`<rect x="${x-4}" y="${y-12}" width="${t.length*6.6+8}" height="17" rx="4" fill="#ffffff" stroke="#0c4a6e" stroke-width="1"/><text x="${x}" y="${y}" font-size="10" font-weight="700" fill="#0c4a6e">${t}</text>`).join('')}`);
+
+ART.spag26 = () => {
+  let bars = ''; for (let i = 0; i < 18; i++) { const h = 4 + Math.abs(Math.sin(i * .9) * 14); bars += `<rect x="${226 + i * 4.5}" y="${30 - h / 2}" width="2.5" height="${h}" rx="1" fill="#22d3ee"/>`; }
+  return S(`<defs><radialGradient id="s26l" cx=".7" cy=".2" r=".9"><stop offset="0" stop-color="#7c4a1e"/><stop offset="1" stop-color="#120a04"/></radialGradient></defs><rect width="320" height="200" fill="url(#s26l)"/>
+    <rect x="0" y="132" width="320" height="68" fill="#5b3415"/><g stroke="#4a2a10" stroke-width="2">${[0,1,2,3].map(i=>`<line x1="0" y1="${142+i*16}" x2="320" y2="${142+i*16}"/>`).join('')}</g>
+    <ellipse cx="160" cy="136" rx="104" ry="30" fill="#f8fafc"/><ellipse cx="160" cy="132" rx="80" ry="20" fill="#e2e8f0"/>
+    <g fill="none" stroke="#f6c453" stroke-width="3.2">${[60,50,40,30,20,10].map((r,i)=>`<ellipse cx="160" cy="128" rx="${r}" ry="${r*.32}" transform="rotate(${i*7} 160 128)"/>`).join('')}</g>
+    <ellipse cx="164" cy="122" rx="26" ry="9" fill="#c2410c"/><ellipse cx="158" cy="120" rx="10" ry="4" fill="#ea580c"/>
+    <path d="M176 116 q8 -8 14 -2 q-6 6 -14 2z" fill="#16a34a"/><path d="M146 118 q-8 -7 -14 -1 q6 6 14 1z" fill="#15803d"/>
+    <rect x="196" y="58" width="6" height="64" rx="3" fill="#cbd5e1" transform="rotate(14 199 90)"/><g stroke="#cbd5e1" stroke-width="2.5">${[0,1,2,3].map(i=>`<line x1="${189+i*4}" y1="44" x2="${191+i*4}" y2="60" transform="rotate(14 199 90)"/>`).join('')}</g>
+    <g fill="none" stroke="#fff" stroke-width="2.5" opacity=".45" stroke-linecap="round"><path d="M130 96 q-8 -12 0 -24 q8 -12 0 -24"/><path d="M160 92 q-8 -12 0 -24 q8 -12 0 -24"/></g>
+    <rect x="216" y="16" width="92" height="28" rx="6" fill="rgba(0,0,0,.55)"/>${bars}
+    <text x="20" y="30" font-size="11" font-weight="700" fill="#fde68a">4K · audio nativo</text>
+    <rect x="56" y="170" width="208" height="20" rx="4" fill="rgba(0,0,0,.72)"/><text x="160" y="184" text-anchor="middle" font-size="11" fill="#fff">[tintinnio della forchetta]</text>`);
+};
+
+ART.compiler = () => {
+  const cols = ['#22d3ee', '#a855f7', '#f472b6', '#34d399', '#fbbf24', '#60a5fa', '#fb7185', '#4ade80'];
+  let ag = ''; for (let i = 0; i < 16; i++) { const x = 18 + (i % 4) * 25, y = 40 + Math.floor(i / 4) * 27; ag += `<rect x="${x}" y="${y}" width="20" height="20" rx="5" fill="${cols[i % 8]}"/><circle cx="${x + 7}" cy="${y + 9}" r="2" fill="#0f172a"/><circle cx="${x + 13}" cy="${y + 9}" r="2" fill="#0f172a"/><rect x="${x + 6}" y="${y + 14}" width="8" height="2" rx="1" fill="#0f172a"/>`; }
+  return S(BG('comp', '#04121a', '#0b1f2e') + ag +
+    `<text x="18" y="28" font-size="11" font-weight="700" fill="#a7f3d0">16 agenti</text>
+     <path d="M122 92 h26" stroke="#22d3ee" stroke-width="3"/><polygon points="148,86 158,92 148,98" fill="#22d3ee"/>
+     <rect x="162" y="56" width="66" height="72" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+     <text x="195" y="80" text-anchor="middle" font-size="10" font-weight="800" fill="#e2e8f0">compilatore</text><text x="195" y="94" text-anchor="middle" font-size="10" font-weight="800" fill="#e2e8f0">C in Rust</text><text x="195" y="114" text-anchor="middle" font-size="9" fill="#94a3b8">~100.000 righe</text>
+     <path d="M232 92 h14" stroke="#22d3ee" stroke-width="3"/><polygon points="246,86 256,92 246,98" fill="#22d3ee"/>
+     <rect x="260" y="60" width="52" height="64" rx="8" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
+     <text x="286" y="84" text-anchor="middle" font-size="10" font-weight="800" fill="#bbf7d0">Linux</text><text x="286" y="98" text-anchor="middle" font-size="10" font-weight="800" fill="#bbf7d0">6.9</text><text x="286" y="116" text-anchor="middle" font-size="14" font-weight="800" fill="#22c55e">✓</text>
+     <text x="160" y="168" text-anchor="middle" font-size="11" fill="#cbd5e1">x86 · ARM · RISC-V</text>
+     <text x="160" y="188" text-anchor="middle" font-size="10" fill="#64748b">~2 settimane · ~2.000 sessioni</text>`);
+};
+
+ART.riemann = () => S(BG('riem', '#0b1026', '#1e1b4b') + stars(24, 41) +
+  `<rect x="150" y="16" width="100" height="150" fill="#6366f1" opacity=".12"/>
+   <line x1="40" y1="166" x2="306" y2="166" stroke="#64748b" stroke-width="1.5"/><line x1="150" y1="176" x2="150" y2="12" stroke="#64748b" stroke-width="1.5"/>
+   <line x1="200" y1="170" x2="200" y2="14" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 4"/>
+   ${[148,124,104,86,62,44,26].map(y=>`<circle cx="200" cy="${y}" r="7" fill="#fbbf24" opacity=".25"/><circle cx="200" cy="${y}" r="3.5" fill="#fde68a"/>`).join('')}
+   <text x="200" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#fde68a">Re(s) = ½</text>
+   <text x="18" y="40" font-size="22" font-weight="800" fill="#e0e7ff">ζ(s) = 0</text>
+   <text x="18" y="60" font-size="10" fill="#a5b4fc">tutti gli zeri sulla linea?</text>
+   <g transform="translate(26 92)">${[0,1,2,3].map(i=>`<rect x="${i*4}" y="${-i*4}" width="56" height="44" rx="3" fill="#f8fafc" stroke="#cbd5e1"/>`).join('')}<text x="40" y="12" text-anchor="middle" font-size="8" fill="#334155">~250.000</text><text x="40" y="23" text-anchor="middle" font-size="8" fill="#334155">pagine</text></g>
+   <rect x="226" y="122" width="82" height="26" rx="7" fill="#052e16" stroke="#22c55e" stroke-width="2"/><text x="267" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#86efac">Lean ✓</text>
+   <text x="306" y="186" text-anchor="end" font-size="9" fill="#94a3b8">1859 → 2026</text>`);
+
+ART.mythos = () => S(BG('myth', '#0a0f1a', '#101827') +
+  `<rect x="20" y="18" width="170" height="164" rx="8" fill="#0b1020" stroke="#334155"/>
+   ${['if (len > max)','  copy(buf, src);','/* 1999 */','for (i=0; i<=n; i++)','  tab[i] = 0;','return ok;'].map((t,i)=>`<text x="30" y="${44+i*24}" font-size="10" fill="#475569">${i+1}</text><text x="46" y="${44+i*24}" font-size="10" fill="${i===3?'#fca5a5':'#94a3b8'}">${t}</text>`).join('')}
+   <rect x="40" y="103" width="146" height="18" rx="3" fill="#ef4444" opacity=".18"/>
+   <g transform="translate(150 112)"><circle r="34" fill="rgba(34,211,238,.08)" stroke="#22d3ee" stroke-width="5"/><line x1="24" y1="24" x2="52" y2="52" stroke="#22d3ee" stroke-width="9" stroke-linecap="round"/>
+   <ellipse cx="0" cy="0" rx="9" ry="12" fill="#ef4444"/><circle cx="0" cy="-14" r="5" fill="#ef4444"/><g stroke="#ef4444" stroke-width="2">${[-6,0,6].map(y=>`<line x1="-9" y1="${y}" x2="-17" y2="${y-4}"/><line x1="9" y1="${y}" x2="17" y2="${y-4}"/>`).join('')}</g></g>
+   <path d="M262 30 l32 12 v28 c0 24 -16 38 -32 46 c-16 -8 -32 -22 -32 -46 v-28z" fill="#0e7490" stroke="#22d3ee" stroke-width="2.5"/><path d="M248 74 l10 10 l20 -22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   <text x="262" y="146" text-anchor="middle" font-size="11" font-weight="800" fill="#fca5a5">falla di 27 anni</text>
+   <text x="262" y="166" text-anchor="middle" font-size="10" fill="#a5f3fc">migliaia di falle</text><text x="262" y="180" text-anchor="middle" font-size="10" fill="#a5f3fc">gravi trovate</text>`);
+
+ART.imo = () => S(BG('imo', '#1a1405', '#0b0b1a') + stars(14, 77) +
+  `<polygon points="94,10 118,10 140,84 116,84" fill="#2563eb"/><polygon points="186,10 162,10 140,84 164,84" fill="#dc2626"/>
+   <circle cx="140" cy="122" r="46" fill="#d4a72c"/><circle cx="140" cy="122" r="36" fill="#f5c542" stroke="#b8901f" stroke-width="3"/>
+   <text x="140" y="118" text-anchor="middle" font-size="15" font-weight="800" fill="#7c5a10">ORO</text><text x="140" y="136" text-anchor="middle" font-size="11" font-weight="800" fill="#7c5a10">2025</text>
+   <text x="236" y="104" text-anchor="middle" font-size="30" font-weight="800" fill="#fde68a">35/42</text>
+   <text x="236" y="126" text-anchor="middle" font-size="11" fill="#e2e8f0">5 problemi su 6</text>
+   <text x="236" y="142" text-anchor="middle" font-size="11" fill="#e2e8f0">in 4,5 ore, a parole</text>
+   <text x="18" y="190" font-size="11" fill="#fcd34d">Olimpiadi internazionali di matematica</text>`);
+
+ART.alphafold = () => S(BG('af', '#06231f', '#0b1026') +
+  `<defs><linearGradient id="afg" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+   <path d="M20 140 ${Array.from({length:9},(_,i)=>`q 9 -${i%2?26:30} 18 0 q 9 ${i%2?26:30} 18 0`).join(' ')}" transform="rotate(-14 160 120)" stroke="url(#afg)" stroke-width="9" fill="none" stroke-linecap="round"/>
+   <g fill="#a78bfa" opacity=".9"><polygon points="40,52 104,46 104,38 122,52 104,66 104,58 40,62"/><polygon points="46,78 108,74 108,66 126,80 108,94 108,86 46,90"/></g>
+   <g transform="translate(262 56)"><circle r="30" fill="#d4a72c"/><circle r="23" fill="#f5c542" stroke="#b8901f" stroke-width="2"/><text y="-2" text-anchor="middle" font-size="10" font-weight="800" fill="#7c5a10">Chimica</text><text y="12" text-anchor="middle" font-size="10" font-weight="800" fill="#7c5a10">2024</text></g>
+   <text x="18" y="190" font-size="11" fill="#a7f3d0">~200 milioni di strutture previste</text>`);
+
+ART.erdos = () => {
+  const pts = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) pts.push([50 + c * 34 + (r % 2) * 17, 40 + r * 29.4]);
+  let seg = ''; pts.forEach((a, i) => pts.forEach((b, j) => { if (j > i && Math.abs(Math.hypot(a[0] - b[0], a[1] - b[1]) - 34) < 1.5) seg += `<line x1="${a[0]}" y1="${a[1].toFixed(1)}" x2="${b[0]}" y2="${b[1].toFixed(1)}" stroke="#64748b" stroke-width="1.5"/>`; }));
+  let gold = ''; [[130, 98], [164, 98], [147, 127], [113, 69], [181, 69]].forEach(([x, y]) => { for (let k = 0; k < 3; k++) { const a = k * 2.1 + .6; gold += `<line x1="${x}" y1="${y}" x2="${(x + 34 * Math.cos(a)).toFixed(1)}" y2="${(y + 34 * Math.sin(a)).toFixed(1)}" stroke="#fbbf24" stroke-width="2"/>`; } });
+  return S(BG('erd', '#0f172a', '#1e1b4b') + seg + gold + pts.map(p => `<circle cx="${p[0]}" cy="${p[1].toFixed(1)}" r="3.5" fill="#e2e8f0"/>`).join('') +
+    `<text x="18" y="176" font-size="12" font-weight="800" fill="#fde68a">più distanze uguali del previsto</text><text x="18" y="192" font-size="10" fill="#94a3b8">congettura del 1946 · controesempio 2026</text>`);
+};
+
+ART.navier = () => {
+  let sp = ''; for (let k = 0; k < 5; k++) { let d = ''; for (let t = 0; t <= 60; t++) { const a = t * .22 + k * 1.25, r = 90 - t * 1.42; const x = 160 + r * Math.cos(a), y = 96 + r * .62 * Math.sin(a); d += (t ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } sp += `<path d="${d}" fill="none" stroke="${['#38bdf8', '#22d3ee', '#818cf8', '#60a5fa', '#a5f3fc'][k]}" stroke-width="2" opacity=".8"/>`; }
+  return S(BG('ns', '#031525', '#0b1026') + sp +
+    `<circle cx="160" cy="96" r="10" fill="#fff" opacity=".9"/><circle cx="160" cy="96" r="22" fill="#fff" opacity=".15"/>
+     <text x="160" y="101" text-anchor="middle" font-size="11" font-weight="800" fill="#0b1026">∞</text>
+     <text x="18" y="176" font-size="11" font-weight="700" fill="#a5f3fc">fluido che "esplode" in tempo finito</text>
+     <text x="18" y="192" font-size="10" fill="#94a3b8">versione con forza esterna · Lean ~230.000 righe</text>`);
+};
+
+/* ---------- v5 data ---------- */
+const DUELS = [
+  { k: 'Immagini', title: 'Mani e foto', a: 'hand7', b: 'handHD', ya: '2022', yb: '2026',
+    then: `Sette dita, dita fuse, mani che stringono altre mani: per smascherare un'immagine IA bastava contare.`,
+    now: `Le mani non tradiscono più. I modelli tengono lo stesso volto da una modifica all'altra e ritoccano foto vere senza che si veda: per riconoscere un'immagine sintetica servono filigrane e verifiche, non l'occhio.`,
+    steps: [['mar 2023', 'Midjourney v5: mani con cinque dita, quasi sempre'], ['mar 2025', 'le immagini entrano in ChatGPT, con modifiche coerenti'], ['ago 2025', 'Nano Banana: lo stesso volto in ogni ritocco']],
+    links: [['Mani rotte (2023)', 'https://petapixel.com/2023/03/02/why-ai-image-generators-cant-get-hands-right/'], ['Mani sistemate', 'https://hyperallergic.com/808778/ai-image-generators-finally-figured-out-hands/'], ['Nano Banana', 'https://blog.google/products-and-platforms/products/gemini/nano-banana-google-trends-2025/']] },
+  { k: 'Testo nelle immagini', title: `Dall'alfabeto alieno all'infografica`, a: 'dalle', b: 'infographic', ya: '2022', yb: '2026',
+    then: `Le lettere erano decorazioni: DALL·E 2 scriveva parole inventate, e alcune diventavano perfino il suo vocabolario segreto ("Apoploe vesrreaitais" = uccelli).`,
+    now: `Poster, menù, fumetti e schemi con decine di etichette corrette. Da fine 2025 i modelli costruiscono infografiche partendo da ciò che sanno del mondo: un ciclo dell'acqua spiegato e impaginato al primo colpo.`,
+    steps: [['giu 2022', 'le parole aliene di DALL·E 2'], ['mar 2025', 'immagini di ChatGPT con testi quasi impeccabili'], ['nov 2025', 'Nano Banana Pro: infografiche e schemi esplicativi']],
+    links: [['Vocabolario segreto', 'https://arxiv.org/abs/2206.00169'], ['Immagini in ChatGPT', 'https://fortune.com/2025/03/28/sam-altman-chatgpt-gpus-melting-ai-images/'], ['Nano Banana Pro', 'https://blog.google/products-and-platforms/products/gemini/nano-banana-google-trends-2025/']] },
+  { k: 'Video', title: 'Gli spaghetti, con il sonoro', a: 'spaghetti', b: 'spag26', ya: '2023', yb: '2026',
+    then: `Pochi secondi muti, volti che si sciolgono, pasta che fluttua: il test più ridicolo del web.`,
+    now: `Scene fotorealistiche con dialoghi, rumori e ambienti sincronizzati. Lo stesso prompt degli spaghetti oggi dà una clip che si fatica a distinguere dal vero, compreso il rumore della forchetta.`,
+    steps: [['feb 2024', 'Sora: clip quasi fotorealistiche fino a un minuto'], ['mag 2025', 'Veo 3: video con audio nativo'], ['2026', 'il test degli spaghetti diventa un video credibile']],
+    links: [['Il test (Wikipedia)', 'https://en.wikipedia.org/wiki/Will_Smith_Eating_Spaghetti_test'], ['Veo 3', 'https://techcrunch.com/2025/05/20/googles-veo-3-can-generate-videos-and-soundtracks-to-go-along-with-them/'], ['Tre anni di spaghetti', 'https://www.techradar.com/ai-platforms-assistants/chatgpt/will-smith-eating-spaghetti-was-peak-ai-chaos-in-2023-now-it-shows-how-fast-the-tech-has-evolved']] },
+  { k: 'Programmazione', title: 'Da una riga a un compilatore', a: 'copilot', b: 'compiler', ya: '2022', yb: '2026',
+    then: `Copilot suggeriva una riga alla volta, in grigio. Premevi Tab e speravi che il pacchetto esistesse.`,
+    now: `Febbraio 2026: 16 agenti Claude, in circa due settimane, scrivono da zero un compilatore C di circa 100.000 righe che compila il kernel Linux 6.9 per x86, ARM e RISC-V. Costo intorno ai 20.000 dollari, con limiti dichiarati: alcune parti, come l'avvio a 16 bit, restano scoperte.`,
+    steps: [['giu 2022', 'Copilot disponibile per tutti'], ['ott 2023', 'SWE-bench: risolto il 2% dei bug reali'], ['feb 2025', 'nasce il "vibe coding"'], ['fine 2025', 'oltre l\'80% su SWE-bench Verified'], ['feb 2026', 'il compilatore C fatto da una squadra di agenti']],
+    links: [['Copilot 2022', 'https://github.blog/news-insights/product-news/github-copilot-is-generally-available-to-all-developers/'], ['Il compilatore', 'https://www.anthropic.com/engineering/building-c-compiler'], ['SWE-bench', 'https://www.swebench.com/']] },
+  { k: 'Matematica', title: 'Da "quante R?" a Riemann', a: 'strawberry', b: 'riemann', ya: '2024', yb: '2026',
+    then: `Agosto 2024: i chatbot più avanzati contavano due R in "strawberry". Vedevano pezzi di parola, non lettere.`,
+    now: `Novembre 2026: il matematico Levent Alpöge, lavorando sei settimane con Claude, pubblica una dimostrazione dell'ipotesi di Riemann, aperta dal 1859, scritta in Lean e verificata al computer il giorno dopo. Sono circa 250.000 pagine: nessuno l'ha ancora letta per intero.`,
+    steps: [['lug 2024', 'argento alle Olimpiadi di matematica, con sistemi formali'], ['lug 2025', 'oro alle Olimpiadi, ragionando a parole'], ['mag 2026', 'cade una congettura di Erdős del 1946'], ['nov 2026', 'l\'ipotesi di Riemann']],
+    links: [['Strawberry', 'https://techcrunch.com/2024/08/27/why-ai-cant-spell-strawberry/'], ['Riemann (Science News)', 'https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai']] },
+  { k: 'Sicurezza', title: 'Da ingannato a cacciatore di falle', a: 'chevy', b: 'mythos', ya: '2023', yb: '2026',
+    then: `Dicembre 2023: bastava un'istruzione furba perché il chatbot di una concessionaria "vendesse" un SUV a un dollaro.`,
+    now: `Aprile 2026: Claude Mythos Preview, ad accesso ristretto, trova falle sconosciute in tutti i principali sistemi operativi e browser, tra cui una di 27 anni in OpenBSD. In un mese, con una cinquantina di partner, le falle gravi o critiche trovate superano le diecimila.`,
+    steps: [['dic 2023', 'il chatbot del SUV a un dollaro'], ['apr 2026', 'Mythos Preview e Project Glasswing'], ['mag 2026', 'oltre 10.000 falle gravi: il limite ora è correggerle']],
+    links: [['Il SUV a 1 dollaro', 'https://futurism.com/the-byte/car-dealership-ai'], ['Project Glasswing', 'https://www.anthropic.com/glasswing'], ['Primo bilancio', 'https://www.anthropic.com/research/glasswing-initial-update']] },
+];
+
+const WOWS = [
+  { feature: true, art: 'riemann', date: '20 novembre 2026', title: `L'ipotesi di Riemann sembra dimostrata, con l'aiuto di un'IA`,
+    text: `Il problema riguarda gli zeri della funzione zeta e la distribuzione dei numeri primi: è aperto dal 1859 ed è uno dei sette Problemi del Millennio. Levent Alpöge ha guidato il lavoro per sei settimane, mentre Claude scriveva la dimostrazione in Lean, un programma che controlla ogni passaggio logico. Il giorno dopo i responsabili di Lean e Mathlib hanno dichiarato piena fiducia nella correttezza.`,
+    think: `È una dimostrazione di circa 250.000 pagine che nessun essere umano ha letto per intero. Un'analisi su 58 passaggi trova che ognuno usa tecniche già note: la novità sta nel ricombinarle.`,
+    caveat: `Avvertenze: manca ancora una versione leggibile pubblicata su rivista; un'associazione di matematici sostiene che nessun umano possa dirsi responsabile della prova; Alpöge lavora per Anthropic, l'azienda di Claude.`,
+    links: [['Science News', 'https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai'], ['Analisi dei passaggi (arXiv)', 'https://arxiv.org/abs/2612.00887']] },
+  { art: 'erdos', date: '20 maggio 2026', title: 'Un controesempio a Erdős, dopo 80 anni',
+    text: `Un modello interno di OpenAI trova un controesempio alla congettura delle "distanze unitarie" posta da Paul Erdős nel 1946, usando strumenti di teoria algebrica dei numeri lontani dal problema.`,
+    think: `Tim Gowers ha scritto che, se l'avesse proposto un umano a una rivista di punta, ne avrebbe raccomandato la pubblicazione senza esitare. In poche settimane i matematici l'hanno già migliorato.`,
+    links: [['Quanta Magazine', 'https://quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803']] },
+  { art: 'imo', date: 'Luglio 2025', title: 'Oro alle Olimpiadi di matematica',
+    text: `Gemini Deep Think e un modello sperimentale di OpenAI risolvono 5 problemi su 6 delle Olimpiadi internazionali, con 35 punti su 42: medaglia d'oro, come circa un concorrente su dieci. Ragionando a parole, nel tempo di gara.`,
+    think: `Un anno prima, nel 2024, era arrivato un argento con sistemi specializzati in logica formale.`,
+    links: [['Google DeepMind', 'https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/']] },
+  { art: 'alphafold', date: '9 ottobre 2024', title: `Un Nobel per un'IA delle proteine`,
+    text: `Metà del Nobel per la Chimica va a Demis Hassabis e John Jumper per AlphaFold2, che risolve un problema vecchio di 50 anni: prevedere la forma di una proteina dalla sequenza dei suoi amminoacidi. Ne ha previste circa 200 milioni.`,
+    think: `Più di due milioni di ricercatori in 190 paesi l'hanno già usato: uno strumento entrato nel lavoro quotidiano dei laboratori.`,
+    links: [['Comunicato Nobel', 'https://www.nobelprize.org/prizes/chemistry/2024/press-release/']] },
+  { art: 'navier', date: 'Settembre 2026', title: 'Un fluido che esplode, dimostrato da uno sciame di agenti',
+    text: `OpenAI pubblica una dimostrazione che una versione delle equazioni di Navier–Stokes in 3D, con una forza esterna, può sviluppare una singolarità in tempo finito. Il certificato in Lean è di circa 230.000 righe, prodotto da un grande numero di agenti.`,
+    think: `Qui nessun umano ha guidato i passaggi: alcuni matematici distinguono nettamente questi risultati "autonomi" da quelli in cui una persona sta dietro al lavoro.`,
+    links: [['Rassegna su IA e matematica (arXiv)', 'https://arxiv.org/abs/2611.29811']] },
+];
+
+const QUESTIONS = [
+  { q: 'Chi firma una dimostrazione che nessuno ha letto?', fact: 'Riemann: ~250.000 pagine, verificate da un programma.',
+    a: 'Un controllo automatico passaggio per passaggio è più rigoroso di qualunque revisore umano: se Lean dice sì, è vera.',
+    b: 'La matematica è anche capire perché. Senza qualcuno che risponda della prova, manca un autore nel senso pieno.' },
+  { q: 'Serve ancora capire, se la macchina verifica?', fact: 'Nel 1976 il teorema dei quattro colori fu dimostrato con il computer, tra molti dubbi.',
+    a: 'La comprensione arriva dopo: i matematici "digeriranno" le prove, come è sempre successo.',
+    b: 'Se i risultati arrivano più in fretta di quanto riusciamo a capirli, la distanza può solo crescere.' },
+  { q: 'Chi arriva prima, chi ripara o chi attacca?', fact: 'Con Glasswing il limite non è più trovare le falle, ma correggerle.',
+    a: 'Dare questi strumenti prima ai difensori permette di chiudere le falle prima che qualcuno le sfrutti.',
+    b: 'Le stesse capacità, prima o poi, saranno disponibili anche a chi attacca: la corsa è appena cominciata.' },
+  { q: 'Se il video è perfetto, cosa vale come prova?', fact: 'Già nel 2023 un papa in piumino ha ingannato milioni di persone.',
+    a: 'Filigrane invisibili e certificati di provenienza permetteranno di distinguere il vero dal sintetico.',
+    b: 'Un falso gira più in fretta di qualunque verifica, e chi è colto in fallo potrà sempre dire "è un video IA".' },
+  { q: 'La curva continuerà così?', fact: 'I test diventano facili in fretta: SWE-bench Verified è ormai quasi saturo.',
+    a: 'Ogni anno la lista delle cose "impossibili per un\'IA" si accorcia: non c\'è motivo di pensare che si fermi.',
+    b: 'La forza in matematica e codice potrebbe non trasferirsi a biologia, economia o robotica, dove le risposte non si verificano da sole.' },
+  { q: 'Cosa insegniamo, se l\'IA vince le Olimpiadi?', fact: 'Nel 2025 due modelli hanno ottenuto l\'oro, risolvendo i problemi a parole.',
+    a: 'Meno calcolo ed esercizi meccanici, più giudizio: fare buone domande e verificare le risposte.',
+    b: 'Senza esercitarsi davvero non si costruisce la comprensione necessaria proprio per giudicare ciò che produce l\'IA.' },
+  { q: 'Chi risponde quando l\'agente sbaglia?', fact: 'Air Canada condannata per il suo chatbot; un agente ha cancellato un database di produzione.',
+    a: 'Chi mette l\'agente al lavoro ne risponde, come per un dipendente: il principio è già nelle sentenze.',
+    b: 'Agenti sempre più autonomi rendono difficile capire chi ha deciso cosa, e regole e assicurazioni non sono pronte.' },
+];
+
+/* ---------- v5 render ---------- */
+function cmpHTML(a, b, ya, yb) {
+  return `<div class="cmp"><div class="cmp-b">${ART[b]()}</div><div class="cmp-a">${ART[a]()}</div><div class="cmp-line"></div><span class="cmp-tag l">${ya}</span><span class="cmp-tag r">${yb}</span><input type="range" min="0" max="100" value="50" step="0.5" aria-label="Confronta ${ya} e ${yb}"></div>`;
+}
+document.getElementById('duels').innerHTML = DUELS.map(d => `<article class="duel"><div class="duel-media">${cmpHTML(d.a, d.b, d.ya, d.yb)}<div class="cmp-hint">⇆ trascina: ${d.ya} a sinistra, ${d.yb} a destra</div></div>
+  <div><div class="duel-kicker">${d.k}</div><h3>${d.title}</h3>
+  <div class="ta"><div class="then"><b>Allora · ${d.ya}</b>${d.then}</div><div class="now"><b>Adesso · ${d.yb}</b>${d.now}</div></div>
+  <ul class="steps">${d.steps.map(s => `<li><span>${s[0]}</span>${s[1]}</li>`).join('')}</ul>
+  <div class="links">${d.links.map(l => `<a class="link" href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div></div></article>`).join('');
+
+
+document.querySelectorAll('.cmp').forEach(c => {
+  const r = c.querySelector('input');
+  r.addEventListener('input', () => c.style.setProperty('--x', r.value + '%'));
+  /* first-view sweep so people notice it moves */
+  const io2 = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; io2.disconnect();
+    const keys = [[0, 50], [600, 82], [1300, 18], [1900, 50]]; const t0 = performance.now();
+    const step = now => { const t = now - t0; let v = 50;
+      for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) { const [ta, va] = keys[i - 1], [tb, vb] = keys[i]; const p = (t - ta) / (tb - ta); v = va + (vb - va) * (.5 - Math.cos(p * Math.PI) / 2); break; }
+      if (t > keys[keys.length - 1][0]) v = 50;
+      if (r.dataset.touched) return; c.style.setProperty('--x', v + '%'); r.value = v; if (t < 1900) requestAnimationFrame(step); };
+    setTimeout(() => requestAnimationFrame(step), 250);
+  }), { threshold: .6 });
+  io2.observe(c);
+  r.addEventListener('pointerdown', () => r.dataset.touched = 1);
+});
+
+/* ---------- "Oggi" illustrations ---------- */
+const person = (x, y, c, o = 1) => `<g opacity="${o}"><circle cx="${x}" cy="${y}" r="6" fill="${c}"/><path d="M${x - 9} ${y + 18} q9 -14 18 0z" fill="${c}"/></g>`;
+
+ART.salesforce = () => {
+  let ppl = ''; for (let i = 0; i < 18; i++) { const x = 26 + (i % 6) * 22, y = 40 + Math.floor(i / 6) * 34; ppl += person(x, y, i < 10 ? '#94a3b8' : '#475569', i < 10 ? 1 : .35); }
+  return S(BG('sf', '#0b1f3a', '#081226') + ppl +
+    `<line x1="20" y1="148" x2="150" y2="148" stroke="#334155"/><text x="22" y="168" font-size="12" font-weight="800" fill="#e2e8f0">9.000 → 5.000</text><text x="22" y="184" font-size="9" fill="#94a3b8">persone all'assistenza</text>
+     <g transform="translate(236 86)"><rect x="-32" y="-28" width="64" height="56" rx="14" fill="#38bdf8"/><circle cx="-12" cy="-4" r="6" fill="#0f172a"/><circle cx="12" cy="-4" r="6" fill="#0f172a"/><rect x="-10" y="12" width="20" height="4" rx="2" fill="#0f172a"/>
+     <path d="M-38 -6 a38 38 0 0 1 76 0" fill="none" stroke="#e2e8f0" stroke-width="5"/><rect x="-44" y="-10" width="10" height="20" rx="4" fill="#e2e8f0"/><rect x="34" y="-10" width="10" height="20" rx="4" fill="#e2e8f0"/><path d="M39 10 q0 22 -26 24" fill="none" stroke="#e2e8f0" stroke-width="3"/></g>
+     <rect x="196" y="140" width="92" height="30" rx="10" fill="#f8fafc"/><text x="242" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">50% chat IA</text>`);
+};
+
+ART.sora2 = () => S(BG('sora2', '#1a0b2e', '#0b1220') +
+  `<rect x="104" y="14" width="96" height="172" rx="16" fill="#0a0a0a" stroke="#475569" stroke-width="3"/>
+   <defs><linearGradient id="s2s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs>
+   <rect x="112" y="28" width="80" height="140" rx="8" fill="url(#s2s)"/><path d="M112 150 l26 -34 l20 22 l14 -14 l20 26 v8 h-80z" fill="#1e1b4b" opacity=".8"/>
+   <circle cx="152" cy="80" r="14" fill="rgba(0,0,0,.4)"/><polygon points="147,72 147,88 160,80" fill="#fff"/>
+   <g fill="#fff">${heart(184, 98, .45, '#fff')}</g><circle cx="186" cy="124" r="5" fill="#fff"/><circle cx="186" cy="140" r="5" fill="#fff"/>
+   <g transform="translate(64 70)"><circle r="24" fill="#fde68a"/><circle cy="-4" r="9" fill="#78350f"/><path d="M-14 16 q14 -14 28 0" fill="#78350f"/><circle cx="18" cy="-18" r="9" fill="#22c55e"/><text x="18" y="-14" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">+</text></g>
+   <text x="64" y="112" text-anchor="middle" font-size="10" fill="#e9d5ff">cameo</text>
+   <g fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"><path d="M222 80 a14 14 0 0 1 0 22"/><path d="M232 72 a26 26 0 0 1 0 38"/></g>
+   <text x="256" y="150" text-anchor="middle" font-size="10" fill="#cbd5e1">video</text><text x="256" y="164" text-anchor="middle" font-size="10" fill="#cbd5e1">+ audio</text>`);
+
+ART.vend = () => {
+  let items = ''; const cs = ['#f87171', '#fbbf24', '#34d399', '#60a5fa', '#a78bfa', '#f472b6'];
+  for (let i = 0; i < 12; i++) items += `<rect x="${44 + (i % 4) * 26}" y="${62 + Math.floor(i / 4) * 30}" width="18" height="20" rx="3" fill="${cs[i % 6]}"/>`;
+  return S(BG('vend', '#1f2937', '#0b1220') +
+    `<rect x="30" y="30" width="122" height="158" rx="8" fill="#334155" stroke="#64748b" stroke-width="2"/><rect x="38" y="54" width="106" height="98" rx="4" fill="#0f172a"/>${items}
+     <rect x="58" y="162" width="66" height="14" rx="3" fill="#0f172a"/>
+     <rect x="58" y="6" width="66" height="40" rx="8" fill="#94a3b8"/><circle cx="80" cy="24" r="5" fill="#0f172a"/><circle cx="102" cy="24" r="5" fill="#0f172a"/><polygon points="91,46 85,58 91,68 97,58" fill="#dc2626"/>
+     <rect x="170" y="30" width="138" height="56" rx="12" fill="#f8fafc"/><polygon points="176,80 160,92 192,84" fill="#f8fafc"/>
+     <text x="178" y="52" font-size="10" fill="#0f172a">Firmiamo un contratto</text><text x="178" y="70" font-size="10" fill="#0f172a">sulle cipolle?</text>
+     <g transform="translate(240 132)"><circle r="22" fill="#a855f7"/><path d="M-10 -18 q10 -16 20 0" fill="none" stroke="#16a34a" stroke-width="4"/><path d="M-12 0 q12 18 24 0" stroke="#e9d5ff" stroke-width="2" fill="none"/></g>
+     <text x="240" y="178" text-anchor="middle" font-size="10" fill="#fca5a5">vietato dal 1958</text>`);
+};
+
+ART.erdosboard = () => {
+  let g = ''; const green = new Set([3, 7, 8, 12, 15, 19, 22, 26, 27, 31, 34, 38, 41, 44, 45, 49, 52, 55, 57, 59]);
+  for (let i = 0; i < 60; i++) { const x = 20 + (i % 12) * 24, y = 40 + Math.floor(i / 12) * 24; const ok = green.has(i); g += `<rect x="${x}" y="${y}" width="20" height="20" rx="4" fill="${ok ? '#10b981' : '#1e293b'}" stroke="${ok ? '#34d399' : '#334155'}"/>${ok ? `<path d="M${x + 5} ${y + 10} l4 4 l7 -8" stroke="#fff" stroke-width="2" fill="none"/>` : ''}`; }
+  return S(BG('eb', '#0f172a', '#111827') + `<text x="20" y="28" font-size="12" font-weight="800" fill="#e2e8f0">problemi di Erdős</text>` + g +
+    `<text x="20" y="182" font-size="12" font-weight="800" fill="#6ee7b7">~100 passati a "risolto" con l'IA</text><text x="20" y="196" font-size="9" fill="#94a3b8">ottobre 2025 → febbraio 2026</text>`);
+};
+
+ART.users = () => {
+  let dots = '', s = 5; for (let i = 0; i < 90; i++) { s = (s * 9301 + 49297) % 233280; const a = s / 233280 * 6.283; s = (s * 9301 + 49297) % 233280; const r = 58 + s / 233280 * 30; dots += `<circle cx="${(104 + r * Math.cos(a)).toFixed(1)}" cy="${(100 + r * Math.sin(a) * .8).toFixed(1)}" r="1.8" fill="#6ee7b7" opacity=".8"/>`; }
+  return S(BG('users', '#0a2a24', '#06121a') + dots +
+    `<circle cx="104" cy="100" r="46" fill="#0e7490"/><g fill="none" stroke="#67e8f9" stroke-width="1.5" opacity=".7"><ellipse cx="104" cy="100" rx="46" ry="16"/><ellipse cx="104" cy="100" rx="18" ry="46"/><line x1="58" y1="100" x2="150" y2="100"/></g>
+     <text x="252" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="#fde68a">900 mln</text><text x="252" y="112" text-anchor="middle" font-size="10" fill="#e2e8f0">persone a settimana</text><text x="252" y="128" text-anchor="middle" font-size="9" fill="#94a3b8">su ChatGPT (feb 2026)</text>`);
+};
+
+ART.waymo = () => S(BG('waymo', '#0c1f3a', '#050b16') + stars(16, 9) +
+  `<g fill="#1e293b">${[[10, 70, 40], [54, 50, 30], [90, 80, 36], [240, 60, 34], [278, 40, 36]].map(([x, y, w]) => `<rect x="${x}" y="${y}" width="${w}" height="${140 - y}"/>`).join('')}</g>
+   <g fill="#fde68a" opacity=".6">${[[18, 84], [28, 100], [62, 64], [100, 94], [250, 74], [288, 56], [296, 90]].map(([x, y]) => `<rect x="${x}" y="${y}" width="5" height="6"/>`).join('')}</g>
+   <rect x="0" y="140" width="320" height="60" fill="#111827"/><line x1="0" y1="172" x2="320" y2="172" stroke="#fbbf24" stroke-width="3" stroke-dasharray="18 14"/>
+   <polygon points="226,128 320,108 320,156" fill="#fde68a" opacity=".12"/>
+   <path d="M86 150 L96 122 Q100 112 114 112 L196 112 Q208 112 216 124 L230 138 Q236 142 236 150 L236 158 L86 158 Z" fill="#f8fafc"/>
+   <path d="M104 124 L116 116 L160 116 L160 132 L100 132 Z" fill="#1e293b"/><path d="M166 116 L196 116 Q204 116 210 124 L216 132 L166 132 Z" fill="#1e293b"/>
+   <rect x="146" y="100" width="22" height="12" rx="4" fill="#64748b"/><rect x="150" y="94" width="14" height="8" rx="3" fill="#94a3b8"/>
+   <circle cx="118" cy="160" r="12" fill="#0f172a"/><circle cx="206" cy="160" r="12" fill="#0f172a"/>
+   <text x="14" y="26" font-size="12" font-weight="800" fill="#fde68a">500.000 corse a settimana</text><text x="14" y="42" font-size="10" fill="#cbd5e1">nessuno al volante</text>`);
+
+ART.geopol = () => S(BG('geo', '#0b1220', '#1e1b4b') +
+  `<circle cx="110" cy="100" r="64" fill="none" stroke="#475569" stroke-width="2"/><ellipse cx="110" cy="100" rx="64" ry="22" fill="none" stroke="#334155"/><ellipse cx="110" cy="100" rx="26" ry="64" fill="none" stroke="#334155"/>
+   <rect x="88" y="78" width="44" height="44" rx="6" fill="#0f172a" stroke="#a855f7" stroke-width="3"/>${[0, 1, 2, 3].map(i => `<line x1="${94 + i * 11}" y1="70" x2="${94 + i * 11}" y2="78" stroke="#a855f7" stroke-width="2"/><line x1="${94 + i * 11}" y1="122" x2="${94 + i * 11}" y2="130" stroke="#a855f7" stroke-width="2"/>`).join('')}
+   <text x="110" y="105" text-anchor="middle" font-size="11" font-weight="800" fill="#e9d5ff">IA</text>
+   <rect x="196" y="96" width="8" height="70" fill="#64748b"/><g transform="rotate(-8 200 98)"><rect x="200" y="92" width="110" height="12" fill="#f8fafc"/>${[0, 1, 2, 3, 4].map(i => `<rect x="${206 + i * 22}" y="92" width="11" height="12" fill="#ef4444"/>`).join('')}</g>
+   <text x="252" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#fca5a5">12 giu: stop</text><text x="252" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#86efac">1 lug: riaperto</text>
+   <text x="14" y="190" font-size="10" fill="#94a3b8">controlli all'esportazione USA</text>`);
+
+ART.pill = () => S(BG('pill', '#06231f', '#0b1026') +
+  `<g fill="#fda4af" opacity=".85"><path d="M150 40 q-4 -14 -14 -10 q-46 14 -52 74 q-4 46 26 56 q30 6 36 -30 z"/><path d="M170 40 q4 -14 14 -10 q46 14 52 74 q4 46 -26 56 q-30 6 -36 -30 z"/></g>
+   <rect x="156" y="18" width="8" height="40" rx="4" fill="#fda4af"/>
+   <g stroke="#be123c" stroke-width="2" fill="none" opacity=".6"><path d="M140 80 q-20 10 -30 30"/><path d="M180 80 q20 10 30 30"/></g>
+   <g transform="translate(160 150) rotate(-24)"><rect x="-40" y="-14" width="80" height="28" rx="14" fill="#f8fafc"/><path d="M0 -14 h26 a14 14 0 0 1 0 28 h-26z" fill="#22d3ee"/></g>
+   ${hex(52, 46, 12, '#34d399') + hex(72, 58, 12, '#10b981') + hex(272, 46, 12, '#34d399') + hex(252, 58, 12, '#10b981')}
+   <text x="160" y="194" text-anchor="middle" font-size="10" fill="#a7f3d0">fase III · 320 pazienti · 52 settimane</text>`);
+
+ART.jacobian = () => S(BG('jac', '#1a0b2e', '#0b1026') +
+  `<ellipse cx="80" cy="96" rx="58" ry="70" fill="#312e81" opacity=".7"/><ellipse cx="240" cy="96" rx="58" ry="70" fill="#4c1d95" opacity=".7"/>
+   <text x="80" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#c7d2fe">ℂ³</text><text x="240" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#e9d5ff">ℂ³</text>
+   <circle cx="70" cy="72" r="6" fill="#fde68a"/><circle cx="88" cy="124" r="6" fill="#fde68a"/><text x="54" y="70" font-size="11" fill="#fde68a">A</text><text x="72" y="140" font-size="11" fill="#fde68a">B</text>
+   <circle cx="240" cy="98" r="7" fill="#f472b6"/>
+   <path d="M78 72 C 150 60, 190 80, 232 96" stroke="#fde68a" stroke-width="2.5" fill="none"/><path d="M96 124 C 150 132, 190 116, 232 100" stroke="#fde68a" stroke-width="2.5" fill="none"/>
+   <text x="160" y="182" text-anchor="middle" font-size="11" fill="#e2e8f0">due punti → lo stesso punto</text><text x="160" y="196" text-anchor="middle" font-size="9" fill="#94a3b8">grado 7 · verificata in Isabelle in un giorno</text>`);
+
+ART.euact = () => S(BG('eu', '#0b1f3a', '#0a1430') +
+  `<rect x="24" y="22" width="120" height="156" rx="6" fill="#f8fafc"/><text x="84" y="48" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">Art. 50</text>
+   <g fill="#cbd5e1">${[0, 1, 2, 3, 4, 5].map(i => `<rect x="38" y="${62 + i * 16}" width="${i % 2 ? 76 : 92}" height="6" rx="3"/>`).join('')}</g>
+   <rect x="166" y="22" width="132" height="92" rx="8" fill="#1e293b"/><defs><linearGradient id="eug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+   <rect x="174" y="30" width="116" height="76" rx="4" fill="url(#eug)"/><rect x="184" y="84" width="96" height="16" rx="4" fill="#fde047"/><text x="232" y="96" text-anchor="middle" font-size="9" font-weight="800" fill="#1e1b4b">GENERATO CON IA</text>
+   <rect x="166" y="130" width="132" height="44" rx="12" fill="#22d3ee"/><text x="232" y="149" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Ciao! Sono un</text><text x="232" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">assistente IA.</text>`);
+
+ART.sphere = () => {
+  let had = '', s = 3; for (let i = 0; i < 64; i++) { s = (s * 9301 + 49297) % 233280; had += `<rect x="${220 + (i % 8) * 10}" y="${96 + Math.floor(i / 8) * 10}" width="10" height="10" fill="${s % 2 ? '#f8fafc' : '#0f172a'}"/>`; }
+  return S(BG('sph', '#0b1026', '#1e1b4b') + stars(18, 17) +
+    `<defs><radialGradient id="sphg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#4c1d95"/></radialGradient></defs>
+     <circle cx="100" cy="100" r="62" fill="url(#sphg)"/><g fill="none" stroke="#ede9fe" stroke-width="1.2" opacity=".5"><ellipse cx="100" cy="100" rx="62" ry="18"/><ellipse cx="100" cy="76" rx="54" ry="14"/><ellipse cx="100" cy="124" rx="54" ry="14"/><ellipse cx="100" cy="100" rx="22" ry="62"/></g>
+     <text x="100" y="110" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">S⁶</text>
+     <text x="14" y="190" font-size="10" fill="#c4b5fd">domanda di Hopf, 1947</text>` + had +
+    `<rect x="220" y="96" width="80" height="80" fill="none" stroke="#a78bfa" stroke-width="2"/><text x="260" y="88" text-anchor="middle" font-size="10" fill="#e2e8f0">Hadamard 668</text>`);
+};
+
+ART.manuscripts = () => {
+  let st = ''; for (let i = 0; i < 9; i++) { const x = 20 + i * 16, y = 40 + (i % 3) * 6; st += `<g transform="rotate(${-10 + i * 2.5} ${x + 40} ${y + 60})"><rect x="${x}" y="${y}" width="80" height="104" rx="3" fill="#f8fafc" stroke="#cbd5e1"/>${[0, 1, 2, 3, 4].map(k => `<rect x="${x + 10}" y="${y + 18 + k * 14}" width="${56 - k % 2 * 14}" height="4" rx="2" fill="#cbd5e1"/>`).join('')}</g>`; }
+  return S(BG('man', '#111827', '#0b0b1a') + st +
+    `<text x="250" y="88" text-anchor="middle" font-size="44" font-weight="800" fill="#fde68a">722</text><text x="250" y="110" text-anchor="middle" font-size="11" fill="#e2e8f0">articoli in un giorno</text><text x="250" y="126" text-anchor="middle" font-size="10" fill="#94a3b8">autore: "OpenAI"</text>
+     <rect x="208" y="146" width="84" height="22" rx="6" fill="#7f1d1d"/><text x="250" y="161" text-anchor="middle" font-size="10" font-weight="800" fill="#fecaca">3 ritirati</text>`);
+};
+
+/* ---------- "Oggi" data ---------- */
+const KPIS = [
+  { v: '900 mln', l: 'persone a settimana su ChatGPT', s: 'febbraio 2026 · erano 1 milione nel dicembre 2022' },
+  { v: '500.000', l: 'corse a settimana in robotaxi Waymo', s: 'marzo 2026 · 10 volte in meno di due anni' },
+  { v: '10.000+', l: 'falle gravi trovate in un mese', s: 'maggio 2026 · Project Glasswing' },
+  { v: '722', l: 'articoli di matematica senza autori umani', s: 'ottobre 2026 · circa metà non verificati' },
+];
+
+const TL = [
+  { y: '2025' },
+  { date: 'Settembre 2025', tag: 'Lavoro', c: 'var(--amber)', art: 'salesforce', title: 'Metà dell\'assistenza clienti passa agli agenti',
+    text: 'Il CEO di Salesforce racconta di aver ridotto il personale dell\'assistenza da circa 9.000 a 5.000 persone: metà delle conversazioni con i clienti la gestiscono agenti IA.',
+    but: 'Proprio in quei mesi uno studio interno dell\'azienda trovava agenti affidabili solo nel 58% dei compiti più semplici.',
+    link: ['NBC News', 'https://www.nbcnews.com/business/business-news/salesforce-ceo-confirms-4000-layoffs-need-less-heads-ai-rcna228703'] },
+  { date: '30 settembre 2025', tag: 'Video', c: 'var(--c-video)', art: 'sora2', title: 'Sora 2: il social dei video generati',
+    text: 'OpenAI lancia Sora 2, con dialoghi ed effetti sonori sincronizzati, e un\'app social dove ci si può inserire in qualunque scena dopo una breve registrazione di sé.',
+    but: 'L\'app non è durata: dal 26 aprile 2026 Sora non è più disponibile.',
+    link: ['OpenAI', 'https://openai.com/index/sora-2/'] },
+  { date: 'Novembre 2025', tag: 'Immagini', c: 'var(--c-images)', art: 'infographic', title: 'Infografiche al primo colpo',
+    text: 'Con Nano Banana Pro, costruito su Gemini 3 Pro, le immagini diventano schemi che spiegano: il modello usa ciò che sa del mondo per visualizzare informazioni.',
+    but: 'Più un\'infografica è convincente, più serve controllare che i dati siano giusti.',
+    link: ['Blog di Google', 'https://blog.google/products-and-platforms/products/gemini/nano-banana-google-trends-2025/'] },
+  { date: 'Dicembre 2025', tag: 'Aziende', c: 'var(--amber)', art: 'vend', title: 'Il negozio gestito da un\'IA, con un\'IA come capo',
+    text: 'Nella seconda fase di Project Vend, il negozietto di Anthropic gestito da Claude si allarga a New York e Londra, con un "amministratore delegato" IA. Le settimane in perdita quasi spariscono.',
+    but: 'Il CEO artificiale stava per firmare un contratto sulle cipolle vietato da una legge del 1958. Lezione: contano le procedure.',
+    link: ['Anthropic', 'https://www.anthropic.com/news/project-vend-2'] },
+  { y: '2026' },
+  { date: 'Gennaio–febbraio 2026', tag: 'Matematica', c: 'var(--c-science)', art: 'erdosboard', title: 'I problemi di Erdős cadono uno dopo l\'altro',
+    text: 'Da ottobre 2025 circa cento problemi lasciati da Paul Erdős passano a "risolto" con l\'aiuto dell\'IA. In due casi un modello costruisce da solo una dimostrazione originale.',
+    but: 'Gran parte dell\'aiuto è ricerca bibliografica: molte "soluzioni" erano già scritte da qualche parte.',
+    link: ['Scientific American', 'https://www.scientificamerican.com/article/ai-uncovers-solutions-to-erdos-problems-moving-closer-to-transforming-math/'] },
+  { date: 'Febbraio 2026', tag: 'Codice', c: 'var(--c-code)', art: 'compiler', title: 'Una squadra di 16 agenti scrive un compilatore',
+    text: 'In due settimane, con circa 2.000 sessioni, sedici agenti Claude scrivono un compilatore C di circa 100.000 righe che compila il kernel Linux per tre architetture.',
+    but: 'Costo intorno ai 20.000 dollari, e alcune parti restano scoperte: per certi passaggi serve ancora GCC.',
+    link: ['Anthropic', 'https://www.anthropic.com/engineering/building-c-compiler'] },
+  { date: 'Febbraio 2026', tag: 'Tutti', c: 'var(--c-chat)', art: 'users', title: 'Quasi un miliardo di persone a settimana',
+    text: 'ChatGPT arriva a 900 milioni di utenti settimanali e 50 milioni di abbonati paganti. Tre anni prima festeggiava il primo milione.',
+    but: 'Basta un messaggio a settimana per contare come utente attivo.',
+    link: ['TechCrunch', 'https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users'] },
+  { date: 'Marzo 2026', tag: 'Strade', c: 'var(--c-chat)', art: 'waymo', title: 'Mezzo milione di corse senza autista a settimana',
+    text: 'Waymo arriva a 500.000 corse a pagamento ogni settimana in dieci città americane: dieci volte di più rispetto a maggio 2024, con più o meno la stessa flotta.',
+    but: 'Dove passano i robotaxi, gli autisti umani fanno meno corse all\'ora. L\'obiettivo dichiarato è un milione a settimana entro fine anno.',
+    link: ['TechCrunch', 'https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/'] },
+  { date: 'Aprile–maggio 2026', tag: 'Sicurezza', c: 'var(--c-fails)', art: 'mythos', title: 'L\'IA che trova falle vecchie di decenni',
+    text: 'Claude Mythos Preview, ad accesso ristretto, trova vulnerabilità sconosciute in tutti i principali sistemi operativi e browser. Con circa 50 partner, in un mese le falle gravi trovate superano le diecimila.',
+    but: 'Il collo di bottiglia ora è verificare e correggere: le stesse capacità, in mani sbagliate, servirebbero ad attaccare.',
+    link: ['Anthropic', 'https://www.anthropic.com/research/glasswing-initial-update'] },
+  { date: '20 maggio 2026', tag: 'Matematica', c: 'var(--c-science)', art: 'erdos', title: 'Cade una congettura del 1946',
+    text: 'Un modello interno di OpenAI trova un controesempio alla congettura delle distanze unitarie di Erdős, ritenuta vera da 80 anni. Nove matematici lo verificano.',
+    but: 'In poche settimane i matematici l\'hanno migliorato: il primo passo non era quello definitivo.',
+    link: ['Quanta Magazine', 'https://quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803'] },
+  { date: 'Giugno 2026', tag: 'Politica', c: 'var(--purple)', art: 'geopol', title: 'Un modello diventa una questione di Stato',
+    text: 'Il 9 giugno Anthropic rilascia Claude Fable 5 e Mythos 5. Il 12 ne sospende l\'accesso per rispettare i controlli USA sulle esportazioni; il Dipartimento del Commercio li revoca il 30, e l\'accesso riapre il 1° luglio.',
+    but: 'I modelli più potenti non sono più solo prodotti: chi può usarli lo decidono anche i governi.',
+    link: ['Anthropic', 'https://www.anthropic.com/news/fable-mythos-access'] },
+  { date: 'Luglio 2026', tag: 'Medicina', c: 'var(--c-video)', art: 'pill', title: 'Un farmaco ideato dall\'IA arriva in fase III',
+    text: 'Il rentosertib, contro la fibrosi polmonare idiopatica, entra nell\'ultima fase di sperimentazione: è il primo farmaco con bersaglio scelto dall\'IA e molecola disegnata dall\'IA ad arrivarci. 320 pazienti per 52 settimane.',
+    but: 'La fase III serve proprio a dire se funziona: finora i segnali di efficacia sono preliminari.',
+    link: ['EurekAlert', 'https://www.eurekalert.org/news-releases/1135076'] },
+  { date: 'Luglio 2026', tag: 'Matematica', c: 'var(--c-science)', art: 'jacobian', title: 'Smentita la congettura dello Jacobiano',
+    text: 'Levent Alpöge, con Claude Fable 5, trova una funzione polinomiale di grado 7 che smentisce la congettura in ogni dimensione da 3 in su. Verificata formalmente in un giorno.',
+    but: 'Il caso in due dimensioni, quello più famoso, resta aperto.',
+    link: ['Rassegna (arXiv)', 'https://arxiv.org/abs/2611.29811'] },
+  { date: '2 agosto 2026', tag: 'Regole', c: 'var(--purple)', art: 'euact', title: 'In Europa l\'IA deve dichiararsi',
+    text: 'Entrano in vigore gli obblighi di trasparenza dell\'AI Act: chi parla con un chatbot deve saperlo, e i contenuti sintetici, deepfake compresi, vanno segnalati. Multe fino a 15 milioni di euro o al 3% del fatturato.',
+    but: 'Per marcare i contenuti dei sistemi già sul mercato c\'è tempo fino al 2 dicembre 2026.',
+    link: ['Cooley', 'https://cooley.com/news/insight/2026/2026-08-03-eu-ai-act-transparency-obligations-take-effect-2-august-2026'] },
+  { date: 'Agosto 2026', tag: 'Matematica', c: 'var(--c-science)', art: 'sphere', title: 'Domande vecchie di 80 anni',
+    text: 'Con l\'aiuto di Claude arrivano matrici di Hadamard per tutti i dodici ordini sotto il 2000 ancora mancanti, e una costruzione che risponde a una domanda di Hopf del 1947 sulla sfera a sei dimensioni.',
+    but: 'Sulla sfera gli esperti parlano di costruzione "plausibile": la verifica è ancora in corso.',
+    link: ['Rassegna (arXiv)', 'https://arxiv.org/abs/2611.29811'] },
+  { date: 'Settembre 2026', tag: 'Matematica', c: 'var(--c-science)', art: 'navier', title: 'Navier–Stokes, versione con forza esterna',
+    text: 'Uno sciame di agenti OpenAI dimostra che una versione forzata delle equazioni dei fluidi in 3D può "esplodere" in tempo finito, con un certificato Lean di circa 230.000 righe.',
+    but: 'Non è il Problema del Millennio, e si discute se l\'enunciato formale dica davvero ciò che si voleva.',
+    link: ['Rassegna (arXiv)', 'https://arxiv.org/abs/2611.29811'] },
+  { date: '6 ottobre 2026', tag: 'Matematica', c: 'var(--c-science)', art: 'manuscripts', title: '722 articoli in un giorno, nessun autore umano',
+    text: 'Un modello interno di OpenAI pubblica 722 manoscritti ricavati da circa 4.000 problemi tentati. Se fossero corretti, molti sarebbero degni di riviste di punta.',
+    but: 'Circa metà non era verificata al rilascio; in pochi giorni tre sono stati ritirati per un errore di segno e quattordici corretti.',
+    link: ['Rassegna (arXiv)', 'https://arxiv.org/abs/2611.29811'] },
+];
+
+QUESTIONS.splice(6, 0, { q: 'Un\'azienda può fare a meno delle persone?', fact: 'Salesforce ha dimezzato l\'assistenza; un negozio gestito da IA ha quasi firmato un contratto illegale.',
+  a: 'Per molti compiti ripetitivi sì: gli agenti lavorano giorno e notte e seguono ogni cliente, cosa che prima non succedeva.',
+  b: 'Capaci non vuol dire affidabili: servono persone che fissino le regole, controllino e rispondano degli errori.' });
+
+/* ---------- "Oggi" render ---------- */
+document.getElementById('kpis').innerHTML = KPIS.map(k => `<div class="kpi"><div class="v">${k.v}</div><div class="l">${k.l}</div><div class="s">${k.s}</div></div>`).join('');
+let side = 0, tlN = 1;
+document.getElementById('tline').innerHTML = TL.map(t => {
+  if (t.y) { side = 0; return `<div class="tyear">${t.y}</div>`; }
+  const cls = side++ % 2 ? 'r' : 'l';
+  const cat = { Video: 'video', Immagini: 'images', Codice: 'code', Matematica: 'science', Medicina: 'science', Sicurezza: 'code', Tutti: 'chat', Lavoro: 'chat', Aziende: 'chat' }[t.tag] || '';
+  t.id = 't' + (tlN++);
+  return `<div class="titem ${cls}" id="case-${t.id}" data-cat="${cat}" style="--tc:${t.c}"><div class="tgutter"><span class="tdate">${t.date}</span></div><article class="tcard" style="--tc:${t.c}"><div class="thumb">${ART[t.art]()}</div><div class="body">
+    <div class="tmeta"><span class="tdate">${t.date}</span><span class="ttag">${t.tag}</span></div><h3>${t.title}</h3><p>${t.text}</p>
+    <div class="but"><b>Però</b>${t.but}</div><a class="link" href="${t.link[1]}" target="_blank" rel="noopener">${t.link[0]} ↗</a></div></article></div>`;
+}).join('') + `<div class="tyear" style="border-color:var(--amber)">↓ 20 novembre 2026</div>`;
+
+document.getElementById('finale').innerHTML = [WOWS[0]].map(w => `<article class="wow${w.feature ? ' feature' : ''}"><div class="thumb">${ART[w.art]()}</div><div class="body">
+  <span class="date">${w.date}</span><h3>${w.title}</h3><p>${w.text}</p><div class="think"><b>Fa pensare</b>${w.think}</div>
+  ${w.caveat ? `<p class="caveat">${w.caveat}</p>` : ''}<div class="links">${w.links.map(l => `<a class="link" href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div></div></article>`).join('');
+
+document.getElementById('questions').innerHTML = QUESTIONS.map(x => `<article class="q"><h3>${x.q}</h3><div class="fact">↳ ${x.fact}</div><div class="sides"><div><b>Da un lato</b>${x.a}</div><div><b>Dall'altro</b>${x.b}</div></div></article>`).join('');
+
+/* ---------- Archive ---------- */
 /* ---------- Data ---------- */
 const ERAS = [
   { id: '2022', num: 'Capitolo 01', title: "Mani a ventaglio e alfabeto alieno", text: "I primi generatori stupiscono tutti ma non sanno contare le dita né scrivere: le lettere sono solo decorazioni. Intanto il codice si autocompleta e, a fine anno, arriva ChatGPT." },
   { id: '2023', num: 'Capitolo 02', title: "Spaghetti, papi in piumino e avvocati nei guai", text: "L'IA entra nelle notizie, e spesso dalla porta sbagliata: risposte sbagliate da miliardi, chatbot innamorati, falsi virali. Ma le mani si aggiustano in un mese." },
   { id: '2024', num: 'Capitolo 03', title: "Il video impara la fisica, la ricerca impara la colla", text: "Undici mesi dopo gli spaghetti horror arriva il video fotorealistico. I chatbot, intanto, promettono rimborsi, consigliano colla e non sanno contare le R." },
-  { id: '2025', num: 'Capitolo 04 · 2025–2026', title: "Testi perfetti, video col sonoro, agenti al lavoro", text: "Le immagini scrivono senza refusi, i video parlano, e si programma descrivendo a parole. Con qualche database cancellato lungo la strada." },
+  { id: '2025', num: 'Capitolo 04 · gennaio – agosto 2025', title: "Testi perfetti, video col sonoro, agenti al lavoro", text: "Le immagini scrivono senza refusi, i video parlano, e si programma descrivendo a parole. Con qualche database cancellato lungo la strada." },
 ];
 
 const CASES = [
@@ -572,14 +1095,18 @@ const CASES = [
     url: 'https://www.swebench.com/', label: 'Classifica SWE-bench' },
 ];
 
-const BA = [
-  { a: 'hand7', b: 'hand5', t: 'Mani', p: 'Da sette dita fuse a cinque dita credibili.', ya: '2022', yb: 'mar 2023' },
-  { a: 'dalle', b: 'gpt4o', t: 'Testo nelle immagini', p: 'Da parole aliene a poster e menù senza refusi.', ya: '2022', yb: '2025' },
-  { a: 'spaghetti', b: 'veo3', t: 'Video', p: 'Da clip mute che si sciolgono a scene con audio sincronizzato.', ya: '2023', yb: '2025' },
-  { a: 'copilot', b: 'swe', t: 'Codice', p: 'Da una riga suggerita ad agenti che risolvono bug reali.', ya: '2022', yb: '2025' },
-];
 
-const CATNAME = { images: 'Immagini', video: 'Video', chat: 'Chatbot', code: 'Codice', fails: 'Figuraccia' };
+CASES.splice(CASES.findIndex(c => c.id === 'strawberry') + 1, 0, { id: 'alphafold', era: '2024', d: '2024-10', date: '9 ottobre 2024', cats: ['science'], art: 'alphafold',
+  title: "Un Nobel per un'IA delle proteine",
+  text: "Metà del Nobel per la Chimica va a Demis Hassabis e John Jumper per AlphaFold2, che risolve un problema vecchio di 50 anni: prevedere la forma di una proteina dalla sequenza dei suoi amminoacidi. Ne ha previste circa 200 milioni.",
+  leap: "Più di due milioni di ricercatori in 190 paesi lo usano: è entrato nel lavoro quotidiano dei laboratori.",
+  url: 'https://www.nobelprize.org/prizes/chemistry/2024/press-release/', label: 'Comunicato Nobel' });
+CASES.splice(CASES.findIndex(c => c.id === 'replit') + 1, 0, { id: 'imo', era: '2025', d: '2025-07b', date: 'Luglio 2025', cats: ['science'], art: 'imo',
+  title: 'Oro alle Olimpiadi di matematica',
+  text: "Gemini Deep Think e un modello sperimentale di OpenAI risolvono 5 problemi su 6 delle Olimpiadi internazionali, con 35 punti su 42: medaglia d'oro. Ragionando a parole, nel tempo di gara.",
+  leap: "Un anno prima era arrivato un argento con sistemi specializzati in logica formale.",
+  url: 'https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/', label: 'Google DeepMind' });
+const CATNAME = { images: 'Immagini', video: 'Video', chat: 'Chatbot', code: 'Codice', fails: 'Figuraccia', science: 'Scienza' };
 const catColor = c => `var(--c-${c})`;
 
 /* ---------- Render ---------- */
@@ -592,7 +1119,7 @@ ERAS.forEach(era => {
   sec.className = 'era'; sec.id = 'era-' + era.id;
   sec.innerHTML = `<div class="era-head"><div><div class="era-num">${era.num}</div><h2>${era.title}</h2><p>${era.text}</p></div><div class="era-year-big">${era.id}</div></div><div class="grid"></div>`;
   const grid = sec.querySelector('.grid');
-  const yr = document.createElement('span'); yr.className = 'tl-year'; yr.textContent = era.id === '2025' ? '2025–26' : era.id; tl.appendChild(yr);
+  const yr = document.createElement('span'); yr.className = 'tl-year'; yr.textContent = era.id; tl.appendChild(yr);
   list.forEach(c => {
     n++; c.n = String(n).padStart(2, '0');
     const main = c.cats.find(x => x !== 'fails') || 'fails';
@@ -614,9 +1141,6 @@ ERAS.forEach(era => {
   erasEl.appendChild(sec);
 });
 
-document.getElementById('ba').innerHTML = BA.map(x => `<div class="ba"><div class="ba-pics"><div class="pic">${ART[x.a]()}</div><span class="ba-arrow">→</span><div class="pic">${ART[x.b]()}</div></div>
-  <div class="yrs"><span>${x.ya}</span><span>${x.yb}</span></div><h3>${x.t}</h3><p>${x.p}</p></div>`).join('');
-
 /* ---------- Filters & search ---------- */
 let active = 'all';
 const q = document.getElementById('q');
@@ -628,19 +1152,48 @@ function apply() {
     card.style.display = ok ? '' : 'none'; if (ok) vis++;
     tl.querySelector(`[data-id="${c.id}"]`).classList.toggle('off', !ok);
   });
+  TL.filter(t => t.id).forEach(t => {
+    const el = document.getElementById('case-' + t.id);
+    const ok = (active === 'all' || el.dataset.cat === active) && (!s || el.textContent.toLowerCase().includes(s));
+    el.style.display = ok ? '' : 'none'; if (ok) vis++;
+    const dot = tl.querySelector(`[data-id="${t.id}"]`); if (dot) dot.classList.toggle('off', !ok);
+  });
+  const anyB = TL.some(t => t.id && document.getElementById('case-' + t.id).style.display !== 'none');
+  ['kpis', 'finale', 'bridge'].forEach(id => document.getElementById(id).style.display = (active === 'all' && !s) ? '' : 'none');
+  document.getElementById('oggi').style.display = anyB ? '' : 'none';
+  document.querySelectorAll('.tline .tyear').forEach(y => y.style.display = anyB ? '' : 'none');
   document.querySelectorAll('.era').forEach(sec => { sec.style.display = [...sec.querySelectorAll('.card')].some(c => c.style.display !== 'none') ? '' : 'none'; });
   document.getElementById('empty').style.display = vis ? 'none' : 'block';
 }
 document.querySelectorAll('.f').forEach(b => b.onclick = () => { document.querySelectorAll('.f').forEach(x => x.classList.remove('active')); b.classList.add('active'); active = b.dataset.f; apply(); });
 q.addEventListener('input', apply);
 
+/* Dots for part 1B */
+{
+  let lastY = '';
+  TL.forEach(t => {
+    if (t.y) { return; }
+    const y = t.date.match(/20\d\d/)[0] + '';
+    if (y !== lastY) { const yl = document.createElement('span'); yl.className = 'tl-year'; yl.textContent = y === '2025' ? '2025 →' : y; tl.appendChild(yl); lastY = y; }
+    n++; const num = String(n).padStart(2, '0');
+    const card = document.getElementById('case-' + t.id);
+    const dot = document.createElement('button');
+    dot.className = 'tl-dot'; dot.type = 'button'; dot.textContent = num; dot.title = num + ' · ' + t.date + ' — ' + t.title;
+    dot.style.setProperty('--c', t.c); dot.dataset.id = t.id;
+    dot.onclick = () => { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    tl.appendChild(dot);
+    const g = card.querySelector('.tgutter'); g.insertAdjacentHTML('beforeend', `<span class="tnum">${num}</span>`);
+  });
+  const fdot = document.createElement('button'); fdot.className = 'tl-dot'; fdot.type = 'button'; fdot.textContent = '★'; fdot.title = '20 novembre 2026 — Riemann';
+  fdot.style.setProperty('--c', 'var(--amber)'); fdot.onclick = () => document.getElementById('finale').scrollIntoView({ behavior: 'smooth', block: 'center' }); tl.appendChild(fdot);
+}
 /* Highlight current card in the timeline while scrolling */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const id = e.target.id.replace('case-', ''); tl.querySelectorAll('.tl-dot').forEach(d => d.classList.toggle('on', d.dataset.id === id)); } }), { rootMargin: '-45% 0px -45% 0px' });
-document.querySelectorAll('.card').forEach(c => io.observe(c));
+document.querySelectorAll('.card, .titem').forEach(c => io.observe(c));
 
 /* Theme */
 const tb = document.getElementById('theme');
-tb.onclick = () => { const dark = document.documentElement.dataset.theme === 'dark'; document.documentElement.dataset.theme = dark ? 'light' : 'dark'; tb.textContent = dark ? '☾ Scuro' : '☀ Chiaro'; };
+tb.onclick = () => { const dark = document.documentElement.dataset.theme === 'dark'; document.documentElement.dataset.theme = dark ? 'light' : 'dark'; tb.textContent = dark ? '☾' : '☀'; };
 </script>
 </body>
 </html>
