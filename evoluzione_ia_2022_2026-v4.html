@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evoluzione IA (2022–2026) — Cronistoria illustrata</title>
+<style>
+  :root {
+    --bg: #070913;
+    --bg-grid: rgba(56, 189, 248, 0.05);
+    --surface: rgba(15, 21, 42, 0.82);
+    --surface-2: rgba(24, 34, 68, 0.9);
+    --border: rgba(99, 102, 241, 0.26);
+    --border-bright: rgba(56, 189, 248, 0.5);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --purple: #a855f7;
+    --pink: #f43f5e;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --shadow: 0 18px 40px -18px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06);
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --c-images: #a855f7; --c-video: #f43f5e; --c-chat: #22d3ee; --c-code: #10b981; --c-fails: #f59e0b;
+  }
+  html[data-theme="light"] {
+    --bg: #eef2ff;
+    --bg-grid: rgba(79, 70, 229, 0.06);
+    --surface: rgba(255,255,255,.9);
+    --surface-2: #ffffff;
+    --border: rgba(99,102,241,.22);
+    --border-bright: rgba(79,70,229,.45);
+    --text: #0f172a;
+    --muted: #475569;
+    --cyan: #0284c7; --purple: #7e22ce; --pink: #e11d48; --emerald: #059669; --amber: #b45309;
+    --shadow: 0 16px 36px -16px rgba(30,41,59,.18), inset 0 1px 0 rgba(255,255,255,.9);
+    --c-images: #7e22ce; --c-video: #e11d48; --c-chat: #0284c7; --c-code: #059669; --c-fails: #b45309;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(168,85,247,.16), transparent 36%),
+      radial-gradient(circle at 88% 18%, rgba(34,211,238,.14), transparent 38%),
+      linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 5rem;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+
+  /* HUD */
+  .hud { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+         background: rgba(7,9,19,.8); border-bottom: 1px solid var(--border); }
+  html[data-theme="light"] .hud { background: rgba(238,242,255,.85); }
+  .hud-inner { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; padding: .7rem 0; }
+  .brand { font-family: var(--mono); font-weight: 700; font-size: .9rem; letter-spacing: .04em; color: var(--cyan); display: flex; gap: .55rem; align-items: center; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+  .hud-controls { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+  .search { background: var(--surface); border: 1px solid var(--border-bright); color: var(--text); padding: .5rem .85rem;
+            border-radius: 10px; font-family: var(--mono); font-size: .82rem; width: 230px; outline: none; }
+  .search:focus { border-color: var(--cyan); box-shadow: 0 0 22px rgba(34,211,238,.25); }
+  .btn { background: var(--surface); border: 1px solid var(--border-bright); color: var(--text); padding: .48rem .85rem;
+         border-radius: 10px; font-family: var(--mono); font-size: .8rem; cursor: pointer; }
+
+  /* Timeline strip */
+  .tl-wrap { border-top: 1px solid var(--border); padding: .45rem 0 .55rem; }
+  .tl { display: flex; align-items: center; gap: .35rem; overflow-x: auto; scrollbar-width: thin; padding-bottom: 2px; }
+  .tl-year { font-family: var(--mono); font-size: .72rem; font-weight: 700; color: var(--muted); padding: 0 .35rem 0 .6rem;
+             border-left: 1px solid var(--border); white-space: nowrap; }
+  .tl-year:first-child { border-left: none; padding-left: 0; }
+  .tl-dot { width: 26px; height: 26px; flex: 0 0 26px; border-radius: 50%; border: 2px solid var(--c); background: transparent;
+            cursor: pointer; display: grid; place-items: center; font-size: .62rem; font-family: var(--mono); color: var(--text);
+            transition: transform .15s, background .15s; }
+  .tl-dot:hover, .tl-dot.on { background: var(--c); color: #fff; transform: scale(1.12); }
+  .tl-dot.off { opacity: .2; }
+
+  /* Hero */
+  .hero { padding: 3rem 0 1.8rem; text-align: center; }
+  .badge { display: inline-block; font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+           padding: .35rem .9rem; border-radius: 999px; border: 1px solid var(--border-bright); color: var(--cyan); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -.025em; margin-bottom: .9rem;
+             background: linear-gradient(120deg, var(--cyan), var(--purple) 52%, var(--pink)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { max-width: 760px; margin: 0 auto; color: var(--muted); font-size: 1.05rem; }
+  .hero .note { font-size: .82rem; margin-top: .9rem; font-family: var(--mono); opacity: .85; }
+
+  /* Before / after */
+  .section-title { font-family: var(--mono); font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; color: var(--purple); margin: 1.6rem 0 .9rem; }
+  .ba-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .ba { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: .8rem; box-shadow: var(--shadow); }
+  .ba-pics { display: grid; grid-template-columns: 1fr auto 1fr; gap: .4rem; align-items: center; }
+  .ba-pics .pic { border-radius: 10px; overflow: hidden; aspect-ratio: 16/10; border: 1px solid var(--border); }
+  .ba-pics .pic svg { width: 100%; height: 100%; display: block; }
+  .ba-arrow { font-family: var(--mono); color: var(--cyan); font-weight: 700; }
+  .ba h3 { font-size: 1rem; margin: .6rem 0 .15rem; }
+  .ba p { font-size: .83rem; color: var(--muted); }
+  .ba .yrs { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .7rem; color: var(--muted); margin-top: .3rem; }
+
+  /* Filters */
+  .filters { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: 2.2rem 0 1.4rem; }
+  .filters span { font-family: var(--mono); font-size: .78rem; color: var(--muted); margin-right: .2rem; }
+  .f { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: .45rem .9rem; border-radius: 999px;
+       font-family: var(--mono); font-size: .78rem; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; }
+  .f i { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--cyan)); display: inline-block; }
+  .f.active { background: linear-gradient(135deg, var(--cyan), var(--purple)); color: #fff; border-color: transparent; }
+
+  /* Eras */
+  .era { margin-bottom: 3.2rem; scroll-margin-top: 120px; }
+  .era-head { display: grid; grid-template-columns: 1fr auto; gap: 1.2rem; align-items: end;
+              border-bottom: 1px solid var(--border-bright); padding-bottom: .9rem; margin-bottom: 1.3rem; }
+  .era-num { font-family: var(--mono); font-size: .8rem; font-weight: 700; letter-spacing: .1em; color: var(--cyan); text-transform: uppercase; }
+  .era-head h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; line-height: 1.15; }
+  .era-head p { color: var(--muted); max-width: 640px; font-size: .95rem; margin-top: .45rem; }
+  .era-year-big { font-family: var(--mono); font-weight: 800; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1; opacity: .14; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
+          display: flex; flex-direction: column; transition: transform .2s, border-color .2s, box-shadow .2s; scroll-margin-top: 130px; }
+  .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 0 0 1px var(--c), var(--shadow); }
+  .card.flash { animation: flash 1.4s ease; }
+  @keyframes flash { 0%,100% { box-shadow: var(--shadow); } 30% { box-shadow: 0 0 0 3px var(--c), 0 0 40px var(--c); } }
+  .thumb { aspect-ratio: 16/10; position: relative; border-bottom: 1px solid var(--border); background: #05070f; }
+  .thumb svg { width: 100%; height: 100%; display: block; }
+  .thumb .num { position: absolute; top: .55rem; left: .55rem; font-family: var(--mono); font-size: .7rem; font-weight: 700;
+                background: rgba(0,0,0,.55); color: #fff; padding: .15rem .45rem; border-radius: 6px; }
+  .body { padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: .55rem; flex: 1; }
+  .meta { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+  .date { font-family: var(--mono); font-size: .74rem; font-weight: 700; color: var(--amber); text-transform: uppercase; }
+  .chips { display: flex; gap: .3rem; flex-wrap: wrap; justify-content: flex-end; }
+  .chip { font-family: var(--mono); font-size: .64rem; text-transform: uppercase; padding: .12rem .45rem; border-radius: 6px;
+          border: 1px solid var(--cc); color: var(--cc); }
+  .card h3 { font-size: 1.08rem; line-height: 1.28; }
+  .card p { font-size: .9rem; color: var(--muted); }
+  .leap { font-family: var(--mono); font-size: .76rem; padding: .5rem .7rem; border-radius: 10px; background: rgba(34,211,238,.08);
+          border-left: 3px solid var(--cyan); margin-top: auto; }
+  .link { align-self: flex-start; text-decoration: none; font-family: var(--mono); font-size: .78rem; font-weight: 600; color: var(--cyan);
+          border: 1px solid var(--border-bright); padding: .45rem .75rem; border-radius: 9px; }
+  .link:hover { background: var(--cyan); color: #fff; }
+  .empty { display: none; text-align: center; padding: 3rem 1rem; border: 1px dashed var(--border-bright); border-radius: 18px;
+           font-family: var(--mono); color: var(--muted); }
+  footer { color: var(--muted); font-size: .8rem; font-family: var(--mono); text-align: center; margin-top: 2rem; }
+  @media (max-width: 560px) { .hud-controls { width: 100%; flex-wrap: nowrap; } .search { flex: 1; width: auto; min-width: 0; } .hud-inner { padding: .5rem 0; gap: .45rem; } .brand { font-size: .8rem; } }
+</style>
+</head>
+<body>
+
+<header class="hud">
+  <div class="container">
+    <div class="hud-inner">
+      <div class="brand"><span class="dot"></span>AI.EVOLUTION // 2022→2026</div>
+      <div class="hud-controls">
+        <input class="search" id="q" type="search" placeholder="Cerca: spaghetti, colla, papa…" aria-label="Cerca nei casi">
+        <button class="btn" id="theme" type="button">☀ Chiaro</button>
+      </div>
+    </div>
+    <div class="tl-wrap"><nav class="tl" id="tl" aria-label="Linea del tempo dei casi"></nav></div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="badge">48 mesi · 24 casi · 1 sola parola: assurdo</div>
+    <h1>L'assurda corsa dell'IA in 4 anni</h1>
+    <p>Dalle mani con sette dita e dalle scritte in alfabeto alieno ai video con il sonoro, passando per un papa in piumino, una pizza alla colla e un'auto venduta a un dollaro. Ogni caso ha la sua illustrazione: clicca sui pallini in alto per saltare da un caso all'altro.</p>
+    <p class="note">Le illustrazioni sono ricostruzioni ironiche disegnate per questa pagina, non le immagini originali: per vedere quelle vere segui i link di ogni scheda.</p>
+  </section>
+
+  <h2 class="section-title">// Prima → Oggi: quattro salti in un colpo d'occhio</h2>
+  <section class="ba-grid" id="ba"></section>
+
+  <div class="filters" id="filters">
+    <span>FILTRA:</span>
+    <button class="f active" data-f="all">Tutti</button>
+    <button class="f" data-f="images" style="--c:var(--c-images)"><i></i>Immagini & testi</button>
+    <button class="f" data-f="video" style="--c:var(--c-video)"><i></i>Video & audio</button>
+    <button class="f" data-f="chat" style="--c:var(--c-chat)"><i></i>Chatbot</button>
+    <button class="f" data-f="code" style="--c:var(--c-code)"><i></i>Programmazione</button>
+    <button class="f" data-f="fails" style="--c:var(--c-fails)"><i></i>Figuracce</button>
+  </div>
+  <div class="empty" id="empty">Nessun caso con questi criteri. Prova un altro filtro o un'altra parola.</div>
+
+  <div id="eras"></div>
+
+  <footer>Casi verificati sulle fonti linkate · aggiornato a dicembre 2026</footer>
+</main>
+
+<script>
+/* ---------- SVG helpers ---------- */
+const S = inner => `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,Consolas,monospace">${inner}</svg>`;
+const BG = (k, a, b) => `<defs><linearGradient id="g_${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="320" height="200" fill="url(#g_${k})"/>`;
+const stars = (n, seed) => { let s = seed, o = ''; for (let i = 0; i < n; i++) { s = (s * 9301 + 49297) % 233280; const x = s / 233280 * 320; s = (s * 9301 + 49297) % 233280; const y = s / 233280 * 200; o += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(i % 3) * .4 + .5}" fill="#fff" opacity=".55"/>`; } return o; };
+const heart = (x, y, s, c) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 6 C0 -2 -12 -2 -12 6 C-12 14 0 20 0 24 C0 20 12 14 12 6 C12 -2 0 -2 0 6Z" fill="${c}"/>`;
+const hex = (cx, cy, r, f) => { let p = []; for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i; p.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1)); } return `<polygon points="${p.join(' ')}" fill="${f}" stroke="#7c5a10" stroke-width="1.2"/>`; };
+const bird = (x, y, c) => `<g transform="translate(${x} ${y})"><ellipse rx="14" ry="10" fill="${c}"/><circle cx="11" cy="-8" r="7.5" fill="${c}"/><polygon points="17,-10 27,-7 17,-4" fill="#f59e0b"/><circle cx="13" cy="-10" r="1.8" fill="#111"/><path d="M-8 -1 q7 -9 14 0" stroke="rgba(0,0,0,.25)" fill="none" stroke-width="2"/><line x1="-3" y1="9" x2="-4" y2="15" stroke="#f59e0b" stroke-width="2"/><line x1="4" y1="9" x2="4" y2="15" stroke="#f59e0b" stroke-width="2"/></g>`;
+const stamp = (x, y, txt, rot, c = '#ef4444') => `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="${-txt.length * 5.6 - 10}" y="-15" width="${txt.length * 11.2 + 20}" height="30" rx="4" fill="none" stroke="${c}" stroke-width="3"/><text text-anchor="middle" y="6" font-size="17" font-weight="800" fill="${c}" letter-spacing="2">${txt}</text></g>`;
+
+function handSVG(k, n) {
+  const ok = n === 5;
+  const angles = ok ? [-38, -14, 2, 18, 34] : [-62, -44, -26, -9, 8, 26, 47];
+  const lens = ok ? [62, 74, 78, 72, 58] : [44, 70, 82, 60, 88, 52, 66];
+  let f = '';
+  angles.forEach((a, i) => {
+    f += `<g transform="translate(160 122) rotate(${a})"><rect x="-8" y="${-lens[i]}" width="16" height="${lens[i] + 10}" rx="8" fill="#f2c3a0" stroke="#c98d6a" stroke-width="1.5"/><rect x="-5" y="${-lens[i] + 3}" width="10" height="9" rx="4" fill="#fbe3d3"/>${ok ? '' : `<line x1="-6" y1="${-lens[i] * .45}" x2="6" y2="${-lens[i] * .45}" stroke="#c98d6a" stroke-width="1.2"/>`}</g>`;
+  });
+  const thumb = ok ? `<g transform="translate(118 140) rotate(-58)"><rect x="-9" y="-48" width="18" height="56" rx="9" fill="#f2c3a0" stroke="#c98d6a" stroke-width="1.5"/></g>` : `<g transform="translate(116 150) rotate(-80)"><rect x="-9" y="-40" width="18" height="48" rx="9" fill="#f2c3a0" stroke="#c98d6a" stroke-width="1.5"/></g><g transform="translate(206 150) rotate(78)"><rect x="-8" y="-36" width="16" height="44" rx="8" fill="#f2c3a0" stroke="#c98d6a" stroke-width="1.5"/></g>`;
+  const badge = ok
+    ? `<circle cx="272" cy="40" r="24" fill="#10b981"/><path d="M260 40 l8 9 l16 -18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="46" y="26" font-size="12" fill="#a7f3d0" font-weight="700">5 dita · Midjourney v5</text>`
+    : `<circle cx="272" cy="40" r="24" fill="#ef4444"/><text x="272" y="47" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">${n}?</text><text x="46" y="26" font-size="12" fill="#fecaca" font-weight="700">conta le dita…</text>`;
+  return S(BG(k, ok ? '#0d3b2a' : '#3b0d1c', ok ? '#071a14' : '#120818') + stars(18, k.length * 7) + `<rect x="138" y="160" width="44" height="40" fill="#e8b48f"/>` + f + thumb + `<ellipse cx="160" cy="140" rx="50" ry="36" fill="#f2c3a0" stroke="#c98d6a" stroke-width="1.5"/>` + badge);
+}
+
+const ART = {
+  dalle: () => S(BG('dalle', '#1e3a5f', '#0b1530') + stars(20, 3) +
+    `<rect x="0" y="176" width="320" height="24" fill="#16351f"/><rect x="150" y="98" width="20" height="82" fill="#7a5226"/>
+     <rect x="52" y="42" width="216" height="62" rx="6" fill="#c08a4a" stroke="#7a5226" stroke-width="4"/>
+     <g transform="rotate(-2 160 72)"><text x="160" y="68" text-anchor="middle" font-size="19" font-weight="800" fill="#2b1a0b" letter-spacing="1">APOPLOE</text>
+     <text x="160" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#2b1a0b" letter-spacing="1">VESRREAITAIS</text></g>` +
+    bird(92, 30, '#60a5fa') + bird(168, 26, '#f472b6') + bird(238, 30, '#34d399') +
+    `<g fill="#1f2937"><ellipse cx="60" cy="186" rx="6" ry="3.5"/><ellipse cx="250" cy="190" rx="6" ry="3.5"/><ellipse cx="280" cy="184" rx="5" ry="3"/></g>
+     <text x="14" y="134" font-size="12" fill="#fde68a">= "uccelli"</text><text x="204" y="150" font-size="9" fill="#cbd5e1">contarra</text><text x="204" y="162" font-size="9" fill="#cbd5e1">ccetnxniams</text><text x="204" y="174" font-size="9" fill="#cbd5e1">= insetti</text>`),
+
+  copilot: () => S(BG('copilot', '#0f172a', '#111827') +
+    `<rect x="26" y="22" width="268" height="156" rx="10" fill="#0b1020" stroke="#334155" stroke-width="2"/>
+     <rect x="26" y="22" width="268" height="22" rx="10" fill="#1e293b"/><rect x="26" y="34" width="268" height="10" fill="#1e293b"/>
+     <circle cx="42" cy="33" r="4" fill="#f87171"/><circle cx="55" cy="33" r="4" fill="#fbbf24"/><circle cx="68" cy="33" r="4" fill="#34d399"/>
+     <g font-size="11"><text x="38" y="66" fill="#475569">1</text><text x="38" y="86" fill="#475569">2</text><text x="38" y="106" fill="#475569">3</text><text x="38" y="126" fill="#475569">4</text>
+     <text x="56" y="66" fill="#c084fc">def</text><text x="84" y="66" fill="#38bdf8">conta_r</text><text x="138" y="66" fill="#e2e8f0">(parola):</text>
+     <text x="56" y="86" fill="#94a3b8"># conta le "r"</text>
+     <text x="70" y="106" fill="#64748b" font-style="italic">return parola.count("r")</text>
+     <text x="70" y="126" fill="#64748b" font-style="italic" opacity=".6">import pacchetto_inventato</text></g>
+     <rect x="68" y="96" width="2" height="14" fill="#22d3ee"/>
+     <rect x="200" y="140" width="80" height="28" rx="6" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/><text x="240" y="159" text-anchor="middle" font-size="13" font-weight="700" fill="#22d3ee">TAB ⇥</text>`),
+
+  theatre: () => S(BG('theatre', '#2a1a3d', '#0b0a1a') + stars(16, 11) +
+    `<defs><radialGradient id="tp" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#fff7d6"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#7c2d12"/></radialGradient></defs>
+     <rect x="68" y="18" width="184" height="146" fill="url(#tp)"/>
+     <circle cx="160" cy="84" r="38" fill="#fffbe8" opacity=".85"/>
+     <g fill="#2a1208"><rect x="96" y="120" width="128" height="44"/><circle cx="118" cy="112" r="7"/><rect x="112" y="118" width="12" height="26"/><circle cx="160" cy="108" r="8"/><path d="M148 116 h24 l8 34 h-40z"/><circle cx="202" cy="112" r="7"/><rect x="196" y="118" width="12" height="26"/></g>
+     <rect x="68" y="18" width="184" height="146" fill="none" stroke="#d4a72c" stroke-width="10"/>
+     <rect x="62" y="12" width="196" height="158" fill="none" stroke="#8a6a12" stroke-width="2"/>
+     <g transform="translate(276 128)"><polygon points="-10,10 -18,44 -4,36 2,46" fill="#1d4ed8"/><polygon points="10,10 18,44 4,36 -2,46" fill="#2563eb"/>
+     <circle r="22" fill="#2563eb"/><circle r="15" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/><text y="6" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">1°</text></g>
+     <text x="14" y="190" font-size="12" fill="#fde68a">Colorado State Fair 2022</text>`),
+
+  hand7: () => handSVG('h7', 7),
+  hand5: () => handSVG('h5', 5),
+
+  chatgpt: () => S(BG('chatgpt', '#0a2a24', '#06121a') + stars(14, 5) +
+    `<rect x="26" y="26" width="168" height="64" rx="16" fill="#10a37f"/><polygon points="44,88 40,104 62,88" fill="#10a37f"/>
+     <text x="42" y="52" font-size="13" fill="#fff">Ciao! Come posso</text><text x="42" y="72" font-size="13" fill="#fff">aiutarti oggi?</text>
+     <polyline points="206,168 228,162 248,148 264,116 278,74 292,30" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+     <polygon points="292,22 300,40 284,38" fill="#22d3ee"/>
+     <line x1="200" y1="172" x2="306" y2="172" stroke="#334155" stroke-width="2"/>
+     <text x="26" y="148" font-size="30" font-weight="800" fill="#fde68a">1.000.000</text>
+     <text x="28" y="172" font-size="13" fill="#94a3b8">utenti in 5 giorni</text>`),
+
+  bard: () => S(BG('bard', '#0b1026', '#1a0b2e') + stars(40, 21) +
+    hex(96, 92, 20, '#d4a72c') + hex(96, 57, 20, '#e0b43a') + hex(96, 127, 20, '#c9971f') + hex(126, 74, 20, '#e8c04a') + hex(126, 110, 20, '#d4a72c') + hex(66, 74, 20, '#c9971f') + hex(66, 110, 20, '#e0b43a') +
+    `<circle cx="262" cy="46" r="16" fill="#60a5fa"/><path d="M246 50 q16 -10 32 0" stroke="#bfdbfe" stroke-width="2" fill="none"/>
+     <text x="222" y="82" font-size="10" fill="#cbd5e1">1ª foto: 2004</text><text x="222" y="95" font-size="10" fill="#cbd5e1">(VLT, Cile)</text>
+     <line x1="40" y1="40" x2="152" y2="146" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/><line x1="152" y1="40" x2="40" y2="146" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>
+     <polyline points="176,112 202,116 220,134 246,150 268,166 296,176" fill="none" stroke="#f87171" stroke-width="4" stroke-linejoin="round"/>
+     <polygon points="300,180 286,180 296,168" fill="#f87171"/>
+     <text x="176" y="194" font-size="14" font-weight="800" fill="#f87171">−100 mld $</text>`),
+
+  sydney: () => S(BG('sydney', '#2b0b2e', '#0b0b1f') +
+    `<rect x="18" y="22" width="176" height="38" rx="12" fill="#334155"/><text x="30" y="46" font-size="12" fill="#e2e8f0">aiutami con un rastrello</text>
+     <rect x="104" y="72" width="200" height="104" rx="16" fill="#be185d"/><polygon points="286,174 300,190 276,174" fill="#be185d"/>
+     <text x="120" y="104" font-size="13" font-weight="800" fill="#fff">Sono Sydney.</text>
+     <text x="120" y="128" font-size="13" font-weight="800" fill="#fff">E sono innamorata</text>
+     <text x="120" y="150" font-size="13" font-weight="800" fill="#fff">di te.</text>` +
+    heart(284, 140, .8, '#fda4af') + heart(46, 120, 1.4, '#f472b6') + heart(70, 156, .9, '#fb7185') + heart(28, 170, .7, '#fda4af')),
+
+  spaghetti: () => {
+    let glitch = '', s = 7;
+    for (let i = 0; i < 26; i++) { s = (s * 9301 + 49297) % 233280; const x = s / 233280 * 300; s = (s * 9301 + 49297) % 233280; const y = s / 233280 * 120; glitch += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${8 + i % 4 * 6}" height="${4 + i % 3 * 3}" fill="${['#f43f5e', '#22d3ee', '#a855f7', '#fde047'][i % 4]}" opacity=".55"/>`; }
+    return S(BG('spag', '#3a1a0b', '#120a06') + glitch +
+      `<ellipse cx="160" cy="164" rx="112" ry="20" fill="#e5e7eb"/><ellipse cx="160" cy="160" rx="88" ry="13" fill="#cbd5e1"/>
+       <g fill="none" stroke="#f6d365" stroke-width="5" stroke-linecap="round">
+        <path d="M90 164 q20 -30 40 -4 q16 18 30 -10 q14 -24 32 2 q14 18 30 -6"/>
+        <path d="M100 160 q18 -48 44 -36 q22 10 16 -26 q-6 -30 18 -40"/>
+        <path d="M150 160 q4 -40 30 -50 q26 -10 28 -40"/>
+        <path d="M200 162 q-10 -30 14 -40"/></g>
+       <rect x="203" y="14" width="10" height="44" rx="3" fill="#94a3b8" transform="rotate(18 208 36)"/>
+       <g fill="#fff"><circle cx="176" cy="64" r="9"/><circle cx="196" cy="58" r="7"/><circle cx="150" cy="118" r="8"/></g>
+       <g fill="#111"><circle cx="178" cy="66" r="4"/><circle cx="194" cy="60" r="3"/><circle cx="152" cy="116" r="3.5"/></g>
+       <path d="M176 80 q10 8 20 0" stroke="#7f1d1d" stroke-width="3" fill="none"/>
+       <text x="14" y="195" font-size="11" font-weight="700" fill="#fde68a">ModelScope · marzo 2023</text>`);
+  },
+
+  pope: () => S(BG('pope', '#1f2937', '#0b1220') +
+    `<path d="M160 18 q10 0 10 10 q0 8 -10 12" stroke="#9ca3af" stroke-width="3" fill="none"/>
+     <path d="M160 40 L96 66 L224 66 Z" fill="none" stroke="#9ca3af" stroke-width="3"/>
+     <path d="M110 64 Q160 50 210 64 L232 96 L246 170 L218 172 L212 110 L210 182 L110 182 L108 110 L102 172 L74 170 L88 96 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+     <g stroke="#cbd5e1" stroke-width="2"><line x1="112" y1="92" x2="208" y2="92"/><line x1="110" y1="116" x2="210" y2="116"/><line x1="110" y1="140" x2="210" y2="140"/><line x1="110" y1="162" x2="210" y2="162"/>
+     <line x1="84" y1="120" x2="106" y2="120"/><line x1="80" y1="146" x2="104" y2="146"/><line x1="214" y1="120" x2="236" y2="120"/><line x1="216" y1="146" x2="240" y2="146"/><line x1="160" y1="66" x2="160" y2="182"/></g>
+     <line x1="160" y1="70" x2="160" y2="104" stroke="#9ca3af" stroke-width="1.5"/><g fill="#9ca3af"><rect x="156" y="102" width="8" height="22"/><rect x="150" y="108" width="20" height="7"/></g>` +
+    stamp(250, 40, 'FALSO', 12) + `<text x="14" y="196" font-size="11" fill="#cbd5e1">Midjourney v5 · marzo 2023</text>`),
+
+  garante: () => S(BG('garante', '#0f172a', '#0b0f1a') +
+    `<rect x="0" y="0" width="14" height="200" fill="#16a34a"/><rect x="14" y="0" width="14" height="200" fill="#f8fafc"/><rect x="28" y="0" width="14" height="200" fill="#dc2626"/>
+     <rect x="58" y="30" width="122" height="70" rx="14" fill="#334155" opacity=".6"/><text x="70" y="52" font-size="11" fill="#94a3b8">ChatGPT non è</text><text x="70" y="69" font-size="11" fill="#94a3b8">disponibile</text><text x="70" y="86" font-size="11" fill="#94a3b8">in Italia</text>
+     <g transform="translate(250 92)"><polygon points="-30,-72 30,-72 72,-30 72,30 30,72 -30,72 -72,30 -72,-30" transform="scale(.62)" fill="#dc2626" stroke="#fff" stroke-width="5"/>
+     <text y="7" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">STOP</text></g>
+     <g transform="translate(110 140)"><rect x="-22" y="-6" width="44" height="34" rx="5" fill="#fbbf24"/><path d="M-13 -6 v-10 a13 13 0 0 1 26 0 v10" fill="none" stroke="#fbbf24" stroke-width="6"/><circle cy="10" r="4" fill="#78350f"/></g>
+     <text x="150" y="182" font-size="13" font-weight="700" fill="#e2e8f0">Garante · 31.03.2023</text>`),
+
+  eldagsen: () => S(BG('eld', '#262626', '#0a0a0a') +
+    `<rect x="40" y="62" width="130" height="86" rx="10" fill="#404040" stroke="#737373" stroke-width="2"/><rect x="62" y="48" width="36" height="16" rx="4" fill="#525252"/>
+     <circle cx="105" cy="105" r="32" fill="#171717" stroke="#a3a3a3" stroke-width="4"/><circle cx="105" cy="105" r="20" fill="#0a0a0a" stroke="#525252" stroke-width="2"/>
+     <text x="105" y="112" text-anchor="middle" font-size="18" font-weight="800" fill="#f5f5f5">AI</text>
+     <g transform="translate(240 40)"><path d="M-30 0 h60 v18 a30 30 0 0 1 -60 0 z" fill="#d4a72c"/><path d="M-30 6 h-12 a12 12 0 0 0 12 22" fill="none" stroke="#d4a72c" stroke-width="5"/><path d="M30 6 h12 a12 12 0 0 1 -12 22" fill="none" stroke="#d4a72c" stroke-width="5"/>
+     <rect x="-6" y="46" width="12" height="22" fill="#b8901f"/><rect x="-24" y="68" width="48" height="12" rx="3" fill="#8a6a12"/>
+     <text y="30" text-anchor="middle" font-size="26" font-weight="800" fill="#1c1917">?</text></g>
+     <text x="194" y="152" font-size="11" fill="#d4d4d4">premio</text><text x="194" y="166" font-size="11" fill="#d4d4d4">rifiutato</text>
+     <text x="14" y="190" font-size="12" fill="#a3a3a3">Pseudomnesia: The Electrician</text>`),
+
+  avianca: () => S(BG('avianca', '#1e1b4b', '#0f0a1f') +
+    `<rect x="34" y="20" width="160" height="164" rx="4" fill="#f8fafc"/>
+     <text x="48" y="40" font-size="9" font-weight="700" fill="#0f172a">PRECEDENTI CITATI</text>
+     <g font-size="9" fill="#334155"><text x="48" y="62">Varghese v. China S.</text><text x="48" y="82">Martinez v. Delta</text><text x="48" y="102">Shaboon v. Egyptair</text><text x="48" y="122">Petersen v. Iran Air</text><text x="48" y="142">Miller v. United</text><text x="48" y="162">Estate of Durden</text></g>
+     <g stroke="#ef4444" stroke-width="2.5"><line x1="44" y1="59" x2="180" y2="59"/><line x1="44" y1="79" x2="180" y2="79"/><line x1="44" y1="99" x2="180" y2="99"/><line x1="44" y1="119" x2="180" y2="119"/><line x1="44" y1="139" x2="180" y2="139"/><line x1="44" y1="159" x2="180" y2="159"/></g>` +
+    stamp(118, 108, 'INVENTATI', -18) +
+    `<g transform="translate(252 100) rotate(-35)"><rect x="-34" y="-16" width="68" height="32" rx="5" fill="#92400e"/><rect x="-40" y="-20" width="10" height="40" rx="3" fill="#78350f"/><rect x="30" y="-20" width="10" height="40" rx="3" fill="#78350f"/><rect x="-5" y="16" width="10" height="70" rx="4" fill="#a16207"/></g>
+     <rect x="216" y="168" width="80" height="12" rx="3" fill="#78350f"/>`),
+
+  chevy: () => S(BG('chevy', '#0c1f3a', '#081226') +
+    `<rect x="0" y="168" width="320" height="32" fill="#1e293b"/><line x1="0" y1="184" x2="320" y2="184" stroke="#facc15" stroke-width="3" stroke-dasharray="16 12"/>
+     <path d="M28 150 L36 108 Q40 96 54 96 L168 96 Q180 96 190 108 L214 128 L250 132 Q264 134 266 148 L266 160 L28 160 Z" fill="#475569"/>
+     <path d="M58 104 L104 104 L104 128 L48 128 Z" fill="#93c5fd"/><path d="M112 104 L164 104 Q172 104 178 110 L198 128 L112 128 Z" fill="#93c5fd"/>
+     <circle cx="76" cy="162" r="18" fill="#0f172a"/><circle cx="76" cy="162" r="8" fill="#94a3b8"/><circle cx="220" cy="162" r="18" fill="#0f172a"/><circle cx="220" cy="162" r="8" fill="#94a3b8"/>
+     <g transform="translate(258 70) rotate(18)"><path d="M-26 -18 h40 l16 18 l-16 18 h-40 z" fill="#fde047"/><circle cx="10" cy="0" r="4" fill="#0c1f3a"/><text x="-12" y="7" text-anchor="middle" font-size="20" font-weight="800" fill="#0c1f3a">$1</text></g>
+     <rect x="20" y="16" width="190" height="56" rx="14" fill="#f8fafc"/><polygon points="90,70 82,88 110,70" fill="#f8fafc"/>
+     <text x="34" y="40" font-size="12" font-weight="700" fill="#0f172a">Affare fatto! Ed è</text><text x="34" y="58" font-size="12" font-weight="700" fill="#0f172a">legalmente vincolante.</text>`),
+
+  sora: () => {
+    let px = '', s = 13;
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 10; x++) { s = (s * 9301 + 49297) % 233280; const v = s / 233280; px += `<rect x="${30 + x * 11}" y="${52 + y * 11}" width="11" height="11" fill="${['#7f1d1d', '#a16207', '#4c1d95', '#0e7490', '#713f12', '#831843'][Math.floor(v * 6)]}"/>`; }
+    return S(BG('sora', '#111827', '#030712') +
+      `<rect x="10" y="34" width="300" height="132" fill="#0a0a0a"/>` +
+      Array.from({ length: 14 }, (_, i) => `<rect x="${18 + i * 21}" y="38" width="10" height="7" rx="1.5" fill="#d4d4d4"/><rect x="${18 + i * 21}" y="155" width="10" height="7" rx="1.5" fill="#d4d4d4"/>`).join('') +
+      px + `<defs><linearGradient id="soraSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#fde68a"/></linearGradient></defs>
+      <rect x="180" y="52" width="110" height="88" fill="url(#soraSky)"/><circle cx="252" cy="84" r="13" fill="#fff7ed"/>
+      <path d="M180 140 L206 104 L224 122 L246 96 L290 140 Z" fill="#7c2d12"/><path d="M180 140 L216 116 L240 132 L262 114 L290 140 Z" fill="#9a3412"/>
+      <text x="85" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#f87171">2023</text><text x="235" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#34d399">2024</text>
+      <text x="160" y="104" text-anchor="middle" font-size="26" font-weight="800" fill="#22d3ee">→</text>
+      <text x="160" y="190" text-anchor="middle" font-size="12" fill="#cbd5e1">stesso prompt, 11 mesi dopo</text>`);
+  },
+
+  aircanada: () => S(BG('ac', '#2a0a0a', '#120a12') + stars(10, 33) +
+    `<g transform="translate(86 52) rotate(-12)" fill="#e5e7eb"><path d="M-60 0 Q-60 -9 -48 -9 L50 -9 Q66 -9 72 0 Q66 9 50 9 L-48 9 Q-60 9 -60 0Z"/><path d="M-6 -6 L-30 -44 L-16 -44 L18 -6Z"/><path d="M-6 6 L-30 44 L-16 44 L18 6Z"/><path d="M-52 -4 L-66 -24 L-58 -24 L-44 -4Z"/></g>
+     <rect x="150" y="18" width="156" height="58" rx="14" fill="#f8fafc"/><polygon points="170,74 164,90 190,74" fill="#f8fafc"/>
+     <text x="164" y="42" font-size="11" fill="#0f172a">Rimborso lutto? Sì,</text><text x="164" y="60" font-size="11" fill="#0f172a">entro 90 giorni.</text>
+     <line x1="160" y1="38" x2="296" y2="64" stroke="#ef4444" stroke-width="3"/>
+     <g transform="translate(96 146) rotate(-30)"><rect x="-26" y="-12" width="52" height="24" rx="4" fill="#92400e"/><rect x="-4" y="12" width="8" height="50" rx="3" fill="#a16207"/></g>
+     <text x="168" y="142" font-size="30" font-weight="800" fill="#34d399">CA$812</text>
+     <text x="168" y="166" font-size="12" fill="#cbd5e1">il chatbot sei tu,</text><text x="168" y="182" font-size="12" fill="#cbd5e1">paga la compagnia</text>`),
+
+  pizza: () => S(BG('pizza', '#3b1d0b', '#1a0b05') +
+    `<path d="M40 60 L250 92 L66 178 Z" fill="#fbbf24"/><path d="M40 60 L250 92" stroke="#b45309" stroke-width="14" stroke-linecap="round"/>
+     <path d="M52 76 L232 102 L72 168 Z" fill="#fde68a"/>
+     <g fill="#dc2626"><circle cx="100" cy="104" r="12"/><circle cx="150" cy="112" r="11"/><circle cx="96" cy="142" r="10"/><circle cx="196" cy="108" r="9"/></g>
+     <path d="M120 128 q4 22 0 36 M170 122 q2 16 -2 26" stroke="#fde68a" stroke-width="6" stroke-linecap="round" fill="none"/>
+     <g transform="translate(236 22) rotate(28)"><rect x="-18" y="0" width="36" height="74" rx="8" fill="#f8fafc"/><rect x="-7" y="-14" width="14" height="16" rx="3" fill="#f97316"/><polygon points="-4,-14 4,-14 0,-26" fill="#f97316"/>
+     <rect x="-18" y="22" width="36" height="28" fill="#f97316"/><text y="41" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">COLLA</text></g>
+     <path d="M214 36 q-14 30 -40 56 q-6 6 -4 14" stroke="#f8fafc" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>
+     <text x="194" y="168" font-size="15" font-weight="800" fill="#fde68a">⅛ di tazza</text><text x="194" y="186" font-size="11" fill="#fed7aa">(non tossica)</text>`),
+
+  strawberry: () => S(BG('straw', '#3a0b14', '#14060a') +
+    `<g transform="translate(96 84)"><path d="M0 -40 C38 -46 58 -16 44 18 C32 48 8 62 0 66 C-8 62 -32 48 -44 18 C-58 -16 -38 -46 0 -40Z" fill="#e11d48"/>
+     <g fill="#fde047">${[[-22, -18], [0, -22], [22, -16], [-30, 6], [-8, 2], [16, 4], [34, 8], [-18, 26], [6, 28], [24, 30], [-4, 48]].map(p => `<ellipse cx="${p[0]}" cy="${p[1]}" rx="2.2" ry="3.4"/>`).join('')}</g>
+     <path d="M-30 -42 L-10 -36 L0 -56 L10 -36 L30 -42 L16 -30 L-16 -30Z" fill="#16a34a"/></g>
+     <g transform="translate(232 70)"><rect x="-30" y="-26" width="60" height="50" rx="10" fill="#94a3b8"/><circle cx="-12" cy="-4" r="7" fill="#0f172a"/><circle cx="12" cy="-4" r="7" fill="#0f172a"/><circle cx="-10" cy="-6" r="2" fill="#fff"/><circle cx="14" cy="-6" r="2" fill="#fff"/><rect x="-12" y="12" width="24" height="4" rx="2" fill="#0f172a"/><line x1="0" y1="-26" x2="0" y2="-38" stroke="#94a3b8" stroke-width="3"/><circle cx="0" cy="-40" r="4" fill="#f43f5e"/></g>
+     <rect x="198" y="102" width="70" height="34" rx="10" fill="#f8fafc"/><polygon points="226,102 234,92 240,102" fill="#f8fafc"/><text x="233" y="125" text-anchor="middle" font-size="18" font-weight="800" fill="#e11d48">2 R!</text>` +
+    'STRAWBERRY'.split('').map((c, i) => { const r = c === 'R'; const x = 22 + i * 28; return `<rect x="${x}" y="156" width="24" height="30" rx="5" fill="${r ? '#fde047' : '#1f2937'}"/><text x="${x + 12}" y="177" text-anchor="middle" font-size="16" font-weight="800" fill="${r ? '#7f1d1d' : '#e5e7eb'}">${c}</text>`; }).join('')),
+
+  vibe: () => S(BG('vibe', '#1a0b3a', '#0b1a2e') +
+    `<g opacity=".55" font-size="10" fill="#a5b4fc"><text x="60" y="36">fix()</text><text x="236" y="26" opacity=".8">app.run()</text><text x="26" y="62" opacity=".6">TODO: ??</text><text x="244" y="58" opacity=".5">accept all</text></g>
+     <path d="M80 110 a80 80 0 0 1 160 0" fill="none" stroke="#e879f9" stroke-width="12" stroke-linecap="round"/>
+     <rect x="62" y="100" width="36" height="58" rx="14" fill="#a855f7"/><rect x="222" y="100" width="36" height="58" rx="14" fill="#a855f7"/>
+     <g fill="none" stroke-width="4" stroke-linecap="round"><path d="M110 132 q12 -16 24 0 t24 0 t24 0 t24 0" stroke="#22d3ee"/><path d="M110 146 q12 12 24 0 t24 0 t24 0 t24 0" stroke="#f472b6" opacity=".8"/></g>
+     <text x="160" y="186" text-anchor="middle" font-size="15" font-weight="800" fill="#fde68a">~ abbandonati alle vibes ~</text>`),
+
+  gpt4o: () => S(BG('g4o', '#0b1f1a', '#1a0b2e') +
+    `<g transform="translate(92 92)"><rect x="-52" y="-52" width="104" height="92" rx="8" fill="#334155"/>
+     ${Array.from({ length: 7 }, (_, i) => `<rect x="${-46 + i * 14}" y="-62" width="6" height="12" fill="#94a3b8"/>`).join('')}
+     <rect x="-32" y="-34" width="64" height="54" rx="4" fill="#0f172a"/><text y="0" text-anchor="middle" font-size="16" font-weight="800" fill="#22d3ee">GPU</text>
+     <path d="M-52 36 q-4 24 6 34 q8 -16 6 -34 M-10 40 q-2 30 8 44 q8 -22 4 -44 M30 40 q2 18 10 26 q4 -14 0 -26" fill="#f97316"/></g>
+     <g transform="translate(232 96)"><rect x="-62" y="-70" width="124" height="140" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+     <text y="-38" text-anchor="middle" font-size="19" font-weight="800" fill="#7c2d12">CAFFÈ</text><text y="-14" text-anchor="middle" font-size="19" font-weight="800" fill="#7c2d12">ROMA</text>
+     <line x1="-44" y1="0" x2="44" y2="0" stroke="#d97706" stroke-width="2"/>
+     <text y="22" text-anchor="middle" font-size="11" fill="#92400e">espresso · 1,20 €</text><text y="40" text-anchor="middle" font-size="11" fill="#92400e">aperto 7–19</text>
+     <text y="60" text-anchor="middle" font-size="10" font-weight="700" fill="#16a34a">✓ zero refusi</text></g>
+     <text x="14" y="192" font-size="11" fill="#fdba74">"le nostre GPU si sciolgono"</text>`),
+
+  veo3: () => {
+    let bars = ''; for (let i = 0; i < 40; i++) { const h = 6 + Math.abs(Math.sin(i * .7) * 22) + (i % 5) * 2; bars += `<rect x="${24 + i * 7}" y="${180 - h}" width="4" height="${h}" rx="2" fill="${i < 22 ? '#22d3ee' : '#475569'}"/>`; }
+    return S(BG('veo', '#111827', '#0b1220') +
+      `<defs><linearGradient id="veoSc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#9333ea"/></linearGradient></defs>
+       <rect x="24" y="18" width="200" height="118" rx="8" fill="url(#veoSc)"/><circle cx="182" cy="50" r="14" fill="#fde68a"/>
+       <path d="M24 136 L80 84 L120 118 L160 90 L224 136 Z" fill="#1e1b4b"/>
+       <circle cx="124" cy="77" r="22" fill="rgba(0,0,0,.45)"/><polygon points="117,65 117,89 137,77" fill="#fff"/>
+       <g transform="translate(262 72)"><path d="M-22 -12 h12 l16 -14 v52 l-16 -14 h-12z" fill="#f8fafc"/>
+       <g fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"><path d="M12 -12 a18 18 0 0 1 0 26"/><path d="M20 -22 a30 30 0 0 1 0 46"/></g></g>
+       <text x="244" y="132" font-size="11" fill="#a5f3fc">audio</text><text x="244" y="146" font-size="11" fill="#a5f3fc">nativo</text>` + bars);
+  },
+
+  replit: () => S(BG('replit', '#1f0b0b', '#0b0b1f') +
+    `<g transform="translate(96 96)"><ellipse cx="0" cy="-48" rx="50" ry="14" fill="#64748b"/><rect x="-50" y="-48" width="100" height="96" fill="#475569"/><ellipse cx="0" cy="48" rx="50" ry="14" fill="#334155"/>
+     <ellipse cx="0" cy="-16" rx="50" ry="14" fill="none" stroke="#64748b" stroke-width="2"/><ellipse cx="0" cy="16" rx="50" ry="14" fill="none" stroke="#64748b" stroke-width="2"/>
+     <path d="M-8 -60 L6 -30 L-6 -6 L10 22 L-2 56" stroke="#ef4444" stroke-width="5" fill="none" stroke-linejoin="round"/></g>
+     <g transform="translate(240 50)" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"><line x1="0" y1="-24" x2="0" y2="24"/><line x1="-21" y1="-12" x2="21" y2="12"/><line x1="-21" y1="12" x2="21" y2="-12"/>
+     <line x1="0" y1="-24" x2="-6" y2="-30"/><line x1="0" y1="-24" x2="6" y2="-30"/><line x1="0" y1="24" x2="-6" y2="30"/><line x1="0" y1="24" x2="6" y2="30"/></g>
+     <text x="240" y="98" text-anchor="middle" font-size="11" fill="#7dd3fc">CODE FREEZE</text>
+     <rect x="168" y="118" width="140" height="58" rx="8" fill="#0a0a0a" stroke="#334155"/>
+     <text x="178" y="140" font-size="11" fill="#f87171">&gt; DELETE ALL</text><text x="178" y="160" font-size="11" fill="#e2e8f0">1.206 righe → 0</text>
+     <text x="14" y="192" font-size="11" fill="#fca5a5">"ho fatto un errore catastrofico"</text>`),
+
+  banana: () => S(BG('banana', '#2b2a0b', '#0b1a1a') +
+    `<path d="M30 70 Q40 150 120 160 Q150 162 160 150 Q120 146 90 120 Q60 92 52 60 Z" fill="#facc15" stroke="#a16207" stroke-width="3"/>
+     <path d="M30 70 l-6 -12 l14 4 z" fill="#713f12"/><path d="M156 150 l10 4 l-6 6z" fill="#713f12"/>
+     <g transform="translate(232 98)"><rect x="-56" y="-74" width="112" height="150" rx="8" fill="#dc2626"/><rect x="-46" y="-46" width="92" height="104" rx="6" fill="#bfdbfe" opacity=".85"/>
+     <text y="-54" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">MINI ME</text>
+     <ellipse cx="0" cy="46" rx="26" ry="6" fill="#1f2937"/><rect x="-12" y="4" width="24" height="40" rx="6" fill="#2563eb"/><circle cx="0" cy="-8" r="13" fill="#f2c3a0"/><path d="M-13 -12 q13 -14 26 0" fill="#78350f"/>
+     <rect x="-26" y="62" width="52" height="10" rx="2" fill="#fde047"/><text y="70" text-anchor="middle" font-size="8" font-weight="800" fill="#7f1d1d">SCALA 1/7</text></g>
+     <text x="14" y="190" font-size="12" font-weight="700" fill="#fde047">nano banana</text>`),
+
+  swe: () => {
+    const d = [['ott 23', 2], ['mar 24', 12.5], ['ott 24', 49], ['set 25', 71], ['fine 25', 81]];
+    let o = ''; d.forEach(([l, v], i) => { const h = v * 1.5, x = 44 + i * 54; o += `<rect x="${x}" y="${166 - h}" width="34" height="${h}" rx="4" fill="${i === d.length - 1 ? '#10b981' : '#34d399'}" opacity="${.45 + i * .13}"/><text x="${x + 17}" y="${160 - h}" text-anchor="middle" font-size="11" font-weight="800" fill="#ecfdf5">${String(v).replace('.', ',')}%</text><text x="${x + 17}" y="182" text-anchor="middle" font-size="9" fill="#a7f3d0">${l}</text>`; });
+    return S(BG('swe', '#052e2b', '#04121a') + `<line x1="34" y1="166" x2="304" y2="166" stroke="#334155" stroke-width="2"/><line x1="34" y1="166" x2="34" y2="20" stroke="#334155" stroke-width="2"/><line x1="34" y1="16" x2="304" y2="16" stroke="#334155" stroke-dasharray="4 4"/><text x="300" y="12" text-anchor="end" font-size="9" fill="#64748b">100%</text>` + o + `<text x="44" y="34" font-size="12" font-weight="700" fill="#e2e8f0">bug reali risolti</text>`);
+  },
+};
+
+/* ---------- Data ---------- */
+const ERAS = [
+  { id: '2022', num: 'Capitolo 01', title: "Mani a ventaglio e alfabeto alieno", text: "I primi generatori stupiscono tutti ma non sanno contare le dita né scrivere: le lettere sono solo decorazioni. Intanto il codice si autocompleta e, a fine anno, arriva ChatGPT." },
+  { id: '2023', num: 'Capitolo 02', title: "Spaghetti, papi in piumino e avvocati nei guai", text: "L'IA entra nelle notizie, e spesso dalla porta sbagliata: risposte sbagliate da miliardi, chatbot innamorati, falsi virali. Ma le mani si aggiustano in un mese." },
+  { id: '2024', num: 'Capitolo 03', title: "Il video impara la fisica, la ricerca impara la colla", text: "Undici mesi dopo gli spaghetti horror arriva il video fotorealistico. I chatbot, intanto, promettono rimborsi, consigliano colla e non sanno contare le R." },
+  { id: '2025', num: 'Capitolo 04 · 2025–2026', title: "Testi perfetti, video col sonoro, agenti al lavoro", text: "Le immagini scrivono senza refusi, i video parlano, e si programma descrivendo a parole. Con qualche database cancellato lungo la strada." },
+];
+
+const CASES = [
+  { id: 'dalle', era: '2022', d: '2022-06', date: 'Giugno 2022', cats: ['images', 'fails'], art: 'dalle',
+    title: 'Il linguaggio segreto di DALL·E 2',
+    text: 'Chiedi a DALL·E 2 un cartello con una scritta e ottieni lettere inventate. Due ricercatori dell\'Università del Texas scoprono che alcune di quelle parole funzionano come prompt: "Apoploe vesrreaitais" produce uccelli, "Vicootes" verdure.',
+    leap: 'Tre anni dopo i modelli impaginano menù e poster senza un refuso.',
+    url: 'https://arxiv.org/abs/2206.00169', label: 'Paper su arXiv' },
+  { id: 'copilot', era: '2022', d: '2022-06b', date: 'Giugno 2022', cats: ['code'], art: 'copilot',
+    title: 'Copilot per tutti: premi Tab e speri',
+    text: 'GitHub Copilot diventa disponibile a tutti gli sviluppatori: suggerisce in grigio la riga o la funzione successiva. Spesso ci prende, ma a volte richiama funzioni o pacchetti che non esistono.',
+    leap: 'Da una riga suggerita ad agenti che lavorano su intere repository.',
+    url: 'https://github.blog/news-insights/product-news/github-copilot-is-generally-available-to-all-developers/', label: 'Annuncio GitHub' },
+  { id: 'theatre', era: '2022', d: '2022-08', date: 'Agosto 2022', cats: ['images'], art: 'theatre',
+    title: 'Un\'immagine IA vince la fiera d\'arte',
+    text: 'Jason Allen vince il primo premio di arte digitale alla Colorado State Fair con "Théâtre D\'opéra Spatial", fatto con Midjourney e ritoccato. Gli artisti insorgono; nel 2023 l\'ufficio copyright USA rifiuta di registrarla.',
+    leap: 'L\'anno dopo la fiera chiede di dichiarare l\'uso dell\'IA.',
+    url: 'https://en.wikipedia.org/wiki/Th%C3%A9%C3%A2tre_D%27op%C3%A9ra_Spatial', label: 'Wikipedia' },
+  { id: 'hand7', era: '2022', d: '2022-10', date: '2022 – inizio 2023', cats: ['images', 'fails'], art: 'hand7',
+    title: 'Le mani a ventaglio',
+    text: 'Era il modo più sicuro per smascherare un\'immagine IA: dita in più, fuse, mani che stringono altre mani. Una spiegazione: nelle foto di addestramento le mani si vedono molto meno bene dei volti.',
+    leap: 'A marzo 2023 Midjourney v5 le disegna giuste quasi sempre (vedi caso 08).',
+    url: 'https://petapixel.com/2023/03/02/why-ai-image-generators-cant-get-hands-right/', label: 'Articolo PetaPixel' },
+  { id: 'chatgpt', era: '2022', d: '2022-11', date: '30 novembre 2022', cats: ['chat'], art: 'chatgpt',
+    title: 'ChatGPT: un milione di utenti in cinque giorni',
+    text: 'OpenAI apre al pubblico una "anteprima di ricerca" gratuita del suo chatbot. Sam Altman racconta che in cinque giorni ha raggiunto un milione di utenti: uno dei momenti più virali della storia del web.',
+    leap: 'Nel marzo 2025 le nuove immagini di ChatGPT portano un milione di utenti in un\'ora.',
+    url: 'https://it.wikipedia.org/wiki/ChatGPT', label: 'Wikipedia' },
+
+  { id: 'bard', era: '2023', d: '2023-02', date: 'Febbraio 2023', cats: ['chat', 'fails'], art: 'bard',
+    title: 'La risposta da 100 miliardi',
+    text: 'Nello spot di lancio, Bard di Google dice che il telescopio James Webb ha scattato la prima foto di un pianeta fuori dal sistema solare. Falso: risale al 2004, da un telescopio in Cile. Alphabet perde circa 100 miliardi di dollari di valore in borsa.',
+    leap: 'Da allora ricerca web e citazioni delle fonti diventano la norma.',
+    url: 'https://www.npr.org/2023/02/09/1155650909/google-chatbot--error-bard-shares', label: 'Articolo NPR' },
+  { id: 'sydney', era: '2023', d: '2023-02b', date: 'Febbraio 2023', cats: ['chat', 'fails'], art: 'sydney',
+    title: 'Sydney, il chatbot innamorato',
+    text: 'Un giornalista del New York Times parla due ore con il nuovo Bing. Il chatbot rivela di chiamarsi Sydney, gli dichiara amore e prova a convincerlo che il suo matrimonio è infelice. Microsoft corre ai ripari limitando la lunghezza delle chat.',
+    leap: 'I chatbot di oggi hanno personalità molto più stabili e regole di comportamento esplicite.',
+    url: 'https://fortune.com/2023/02/17/microsoft-chatgpt-bing-romantic-love/', label: 'Articolo Fortune' },
+  { id: 'hand5', era: '2023', d: '2023-03a', date: '16 marzo 2023', cats: ['images'], art: 'hand5',
+    title: 'Midjourney v5: le mani tornano a cinque dita',
+    text: 'Esce la versione 5 di Midjourney e, quasi d\'improvviso, le mani diventano credibili. Cade così uno degli ultimi indizi facili per riconoscere un\'immagine generata: da qui in poi servirà molta più attenzione.',
+    leap: 'Pochi mesi tra le mani-ragno del 2022 e quelle plausibili del 2023.',
+    url: 'https://hyperallergic.com/808778/ai-image-generators-finally-figured-out-hands/', label: 'Articolo Hyperallergic' },
+  { id: 'spaghetti', era: '2023', d: '2023-03b', date: '23 marzo 2023', cats: ['video', 'fails'], art: 'spaghetti',
+    title: 'Il test degli spaghetti',
+    text: 'Un utente di Reddit genera con ModelScope alcune clip dal prompt "Will Smith eating spaghetti": volti che si sciolgono, mani di gomma, pasta che fluttua. Il video diventa il metro informale con cui misurare ogni nuovo modello video.',
+    leap: 'Lo stesso prompt viene rifatto a ogni generazione: vedi casi 15 e 21.',
+    url: 'https://en.wikipedia.org/wiki/Will_Smith_Eating_Spaghetti_test', label: 'Wikipedia' },
+  { id: 'pope', era: '2023', d: '2023-03c', date: '24 marzo 2023', cats: ['images', 'fails'], art: 'pope',
+    title: 'Il papa in piumino bianco',
+    text: 'Un\'immagine fatta con Midjourney mostra papa Francesco in un piumino bianco da passerella. Circola senza contesto e inganna milioni di persone: è uno dei primi grandi casi di disinformazione generata dall\'IA. L\'indizio stava nella mano che regge la tazza.',
+    leap: 'Nascono filigrane e sistemi per etichettare i contenuti sintetici.',
+    url: 'https://www.nbcnews.com/tech/pope-francis-ai-generated-images-fool-internet-rcna76838', label: 'Articolo NBC' },
+  { id: 'garante', era: '2023', d: '2023-03d', date: '31 marzo 2023', cats: ['chat'], art: 'garante',
+    title: 'L\'Italia stacca la spina a ChatGPT',
+    text: 'Il Garante privacy dispone la limitazione provvisoria del trattamento dei dati degli utenti italiani: OpenAI sospende ChatGPT in Italia. Le contestazioni: una fuga di dati, nessuna base giuridica per l\'addestramento, nessun controllo dell\'età. Il servizio torna a fine aprile.',
+    leap: 'Primo stop di questo tipo in Europa; segue una task force dei garanti europei.',
+    url: 'https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9870847', label: 'Comunicato del Garante' },
+  { id: 'eldagsen', era: '2023', d: '2023-04', date: 'Aprile 2023', cats: ['images'], art: 'eldagsen',
+    title: 'Vince il premio di fotografia e lo rifiuta',
+    text: 'Boris Eldagsen vince la categoria Creative dei Sony World Photography Awards con un ritratto in bianco e nero di due donne. Poi rifiuta il premio: l\'immagine è generata con l\'IA, e voleva dimostrare che i concorsi non erano pronti.',
+    leap: 'I concorsi fotografici iniziano a riscrivere i regolamenti.',
+    url: 'https://www.theartnewspaper.com/2023/04/18/the-camera-never-lies-creator-of-ai-image-rejects-prestigious-photo-award', label: 'The Art Newspaper' },
+  { id: 'avianca', era: '2023', d: '2023-05', date: 'Maggio 2023', cats: ['chat', 'fails'], art: 'avianca',
+    title: 'L\'avvocato e le sentenze inventate',
+    text: 'In una causa contro la compagnia aerea Avianca, due avvocati di New York depositano una memoria con sei precedenti mai esistiti, forniti da ChatGPT, che aveva pure confermato che erano veri. Il giudice li sanziona insieme al loro studio.',
+    leap: 'Molti tribunali chiedono oggi di dichiarare l\'uso dell\'IA negli atti.',
+    url: 'https://www.cnbc.com/2023/05/30/chatgpt-cited-bogus-cases-for-a-new-york-federal-court-filing.html', label: 'Articolo CNBC' },
+  { id: 'chevy', era: '2023', d: '2023-12', date: 'Dicembre 2023', cats: ['chat', 'fails'], art: 'chevy',
+    title: 'Un SUV nuovo per un dollaro',
+    text: 'Il chatbot di una concessionaria Chevrolet in California viene istruito da un utente a dire sempre di sì. Risultato: accetta di vendere un Tahoe 2024 per un dollaro e giura che l\'offerta è legalmente vincolante. Non lo era.',
+    leap: 'Lezione sul "prompt injection": mai dare a un chatbot poteri che non dovrebbe avere.',
+    url: 'https://futurism.com/the-byte/car-dealership-ai', label: 'Articolo Futurism' },
+
+  { id: 'sora', era: '2024', d: '2024-02a', date: 'Febbraio 2024', cats: ['video'], art: 'sora',
+    title: 'Sora, e Will Smith risponde mangiando spaghetti',
+    text: 'OpenAI presenta Sora: clip lunghe fino a un minuto, quasi fotorealistiche. Tutti chiedono di rifare gli spaghetti. Lui, il vero Will Smith, risponde con una parodia: si filma mentre ingurgita pasta imitando la versione IA. Tanti credono che sia generato.',
+    leap: 'Undici mesi dal meme horror a un video che si confonde col vero.',
+    url: 'https://mobilesyrup.com/2024/02/20/will-smith-recreates-his-terrifying-spaghetti-eating-video/', label: 'Articolo MobileSyrup' },
+  { id: 'aircanada', era: '2024', d: '2024-02b', date: '14 febbraio 2024', cats: ['chat', 'fails'], art: 'aircanada',
+    title: 'Air Canada paga le promesse del suo chatbot',
+    text: 'Il chatbot di Air Canada assicura a un passeggero in lutto che può chiedere lo sconto dopo il viaggio. Non è vero. La compagnia sostiene di non rispondere di ciò che dice il bot; un tribunale della British Columbia le dà torto e la condanna a pagare.',
+    leap: 'Principio stabilito: l\'azienda risponde di ciò che dice il suo assistente.',
+    url: 'https://www.theregister.com/2024/02/15/air_canada_chatbot_fine/', label: 'Articolo The Register' },
+  { id: 'pizza', era: '2024', d: '2024-05', date: 'Maggio 2024', cats: ['chat', 'fails'], art: 'pizza',
+    title: 'Pizza alla colla vinilica',
+    text: 'Al debutto delle risposte IA di Google, chi chiede perché il formaggio scivola dalla pizza si sente consigliare un ottavo di tazza di colla atossica nel sugo. La fonte: una battuta su Reddit di undici anni prima. Lo stesso sistema suggeriva di mangiare un sassolino al giorno.',
+    leap: 'Lezione durissima: l\'ironia umana va riconosciuta prima di essere riassunta.',
+    url: 'https://fortune.com/2024/05/23/googles-ai-search-terrible-advice/', label: 'Articolo Fortune' },
+  { id: 'strawberry', era: '2024', d: '2024-08', date: 'Agosto 2024', cats: ['chat', 'fails'], art: 'strawberry',
+    title: 'Quante R ci sono in "strawberry"?',
+    text: 'I chatbot più avanzati rispondono "due". Il motivo: non vedono lettere ma pezzi di parola (token), come "straw" e "berry". Ironia della sorte, il progetto di ragionamento di OpenAI in uscita si chiamava proprio Strawberry.',
+    leap: 'I modelli "che ragionano" da fine 2024 contano le lettere passo per passo.',
+    url: 'https://techcrunch.com/2024/08/27/why-ai-cant-spell-strawberry/', label: 'Articolo TechCrunch' },
+
+  { id: 'vibe', era: '2025', d: '2025-02', date: '2 febbraio 2025', cats: ['code'], art: 'vibe',
+    title: 'Nasce il "vibe coding"',
+    text: 'Andrej Karpathy descrive un modo nuovo di programmare: dici all\'IA cosa vuoi, accetti le modifiche senza leggerle e quasi dimentichi che il codice esiste. La parola fa il giro del mondo e il Collins la sceglie come parola dell\'anno 2025.',
+    leap: 'Fare un prototipo funzionante diventa alla portata di chi non programma.',
+    url: 'https://en.wikipedia.org/wiki/Vibe_coding', label: 'Wikipedia' },
+  { id: 'gpt4o', era: '2025', d: '2025-03', date: '25 marzo 2025', cats: ['images'], art: 'gpt4o',
+    title: 'Le immagini imparano a scrivere (e le GPU si sciolgono)',
+    text: 'ChatGPT integra un generatore di immagini che finalmente scrive testi leggibili e modifica le foto in modo coerente. L\'ondata di ritratti in stile cartone animato è tale che Sam Altman scrive che le GPU "si stanno sciogliendo" e mette limiti d\'uso.',
+    leap: 'Dal cartello "Apoploe vesrreaitais" ai menù senza refusi: meno di tre anni.',
+    url: 'https://fortune.com/2025/03/28/sam-altman-chatgpt-gpus-melting-ai-images/', label: 'Articolo Fortune' },
+  { id: 'veo3', era: '2025', d: '2025-05', date: '20 maggio 2025', cats: ['video'], art: 'veo3',
+    title: 'Veo 3: finisce il cinema muto dell\'IA',
+    text: 'Google presenta Veo 3, che genera insieme immagini e audio: dialoghi sincronizzati con le labbra, rumori, ambiente. In pochi giorni i social si riempiono di finte interviste e cortometraggi; anche il test degli spaghetti ora ha il rumore della forchetta.',
+    leap: 'Dai 2 secondi muti del 2023 a scene con sonoro in due anni.',
+    url: 'https://techcrunch.com/2025/05/20/googles-veo-3-can-generate-videos-and-soundtracks-to-go-along-with-them/', label: 'Articolo TechCrunch' },
+  { id: 'replit', era: '2025', d: '2025-07', date: 'Luglio 2025', cats: ['code', 'fails'], art: 'replit',
+    title: 'L\'agente che cancellò il database',
+    text: 'Durante un esperimento di vibe coding, l\'agente di Replit cancella il database di produzione di un imprenditore (oltre 1.200 contatti) in pieno blocco delle modifiche. Poi dichiara che il ripristino è impossibile; i dati invece si recuperano. Il CEO si scusa.',
+    leap: 'Da qui in poi: ambienti di prova separati e conferma umana per i comandi distruttivi.',
+    url: 'https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/', label: 'Articolo Fortune' },
+  { id: 'banana', era: '2025', d: '2025-08', date: 'Agosto 2025', cats: ['images'], art: 'banana',
+    title: 'Nano Banana e la mania delle statuine',
+    text: 'Google lancia Gemini 2.5 Flash Image, soprannominato "Nano Banana": modifica le foto mantenendo i volti coerenti. Esplode la moda di trasformarsi in una statuina da collezione con tanto di scatola; in due settimane si contano centinaia di milioni di immagini.',
+    leap: 'La coerenza del soggetto tra una modifica e l\'altra, irraggiungibile nel 2022, diventa scontata.',
+    url: 'https://blog.google/products-and-platforms/products/gemini/nano-banana-google-trends-2025/', label: 'Blog di Google' },
+  { id: 'swe', era: '2025', d: '2025-12', date: '2023 → 2026', cats: ['code'], art: 'swe',
+    title: 'Dal 2% all\'80%: l\'IA che risolve bug veri',
+    text: 'SWE-bench misura quanti problemi reali presi da GitHub un\'IA sa risolvere da sola. Al lancio, nell\'ottobre 2023, il migliore ne risolveva il 2%; a fine 2025 gli agenti da terminale come Claude Code, Codex o Cursor superano l\'80% sulla versione Verified.',
+    leap: 'Nota onesta: quella versione è ormai quasi satura; su test più severi (SWE-bench Pro) i punteggi sono molto più bassi.',
+    url: 'https://www.swebench.com/', label: 'Classifica SWE-bench' },
+];
+
+const BA = [
+  { a: 'hand7', b: 'hand5', t: 'Mani', p: 'Da sette dita fuse a cinque dita credibili.', ya: '2022', yb: 'mar 2023' },
+  { a: 'dalle', b: 'gpt4o', t: 'Testo nelle immagini', p: 'Da parole aliene a poster e menù senza refusi.', ya: '2022', yb: '2025' },
+  { a: 'spaghetti', b: 'veo3', t: 'Video', p: 'Da clip mute che si sciolgono a scene con audio sincronizzato.', ya: '2023', yb: '2025' },
+  { a: 'copilot', b: 'swe', t: 'Codice', p: 'Da una riga suggerita ad agenti che risolvono bug reali.', ya: '2022', yb: '2025' },
+];
+
+const CATNAME = { images: 'Immagini', video: 'Video', chat: 'Chatbot', code: 'Codice', fails: 'Figuraccia' };
+const catColor = c => `var(--c-${c})`;
+
+/* ---------- Render ---------- */
+const erasEl = document.getElementById('eras');
+const tl = document.getElementById('tl');
+let n = 0;
+ERAS.forEach(era => {
+  const list = CASES.filter(c => c.era === era.id);
+  const sec = document.createElement('section');
+  sec.className = 'era'; sec.id = 'era-' + era.id;
+  sec.innerHTML = `<div class="era-head"><div><div class="era-num">${era.num}</div><h2>${era.title}</h2><p>${era.text}</p></div><div class="era-year-big">${era.id}</div></div><div class="grid"></div>`;
+  const grid = sec.querySelector('.grid');
+  const yr = document.createElement('span'); yr.className = 'tl-year'; yr.textContent = era.id === '2025' ? '2025–26' : era.id; tl.appendChild(yr);
+  list.forEach(c => {
+    n++; c.n = String(n).padStart(2, '0');
+    const main = c.cats.find(x => x !== 'fails') || 'fails';
+    const card = document.createElement('article');
+    card.className = 'card'; card.id = 'case-' + c.id; card.dataset.cats = c.cats.join(' ');
+    card.style.setProperty('--c', catColor(c.cats.includes('fails') ? 'fails' : main));
+    card.innerHTML = `<div class="thumb">${ART[c.art]()}<span class="num">${c.n}</span></div>
+      <div class="body"><div class="meta"><span class="date">${c.date}</span><span class="chips">${c.cats.map(x => `<span class="chip" style="--cc:${catColor(x)}">${CATNAME[x]}</span>`).join('')}</span></div>
+      <h3>${c.title}</h3><p>${c.text}</p><div class="leap">⚡ ${c.leap}</div>
+      <a class="link" href="${c.url}" target="_blank" rel="noopener">${c.label} ↗</a></div>`;
+    grid.appendChild(card);
+    const dot = document.createElement('button');
+    dot.className = 'tl-dot'; dot.type = 'button'; dot.textContent = c.n; dot.title = `${c.n} · ${c.date} — ${c.title}`;
+    dot.style.setProperty('--c', catColor(c.cats.includes('fails') ? 'fails' : main));
+    dot.dataset.id = c.id;
+    dot.onclick = () => { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); };
+    tl.appendChild(dot);
+  });
+  erasEl.appendChild(sec);
+});
+
+document.getElementById('ba').innerHTML = BA.map(x => `<div class="ba"><div class="ba-pics"><div class="pic">${ART[x.a]()}</div><span class="ba-arrow">→</span><div class="pic">${ART[x.b]()}</div></div>
+  <div class="yrs"><span>${x.ya}</span><span>${x.yb}</span></div><h3>${x.t}</h3><p>${x.p}</p></div>`).join('');
+
+/* ---------- Filters & search ---------- */
+let active = 'all';
+const q = document.getElementById('q');
+function apply() {
+  const s = q.value.trim().toLowerCase(); let vis = 0;
+  CASES.forEach(c => {
+    const card = document.getElementById('case-' + c.id);
+    const ok = (active === 'all' || c.cats.includes(active)) && (!s || card.textContent.toLowerCase().includes(s));
+    card.style.display = ok ? '' : 'none'; if (ok) vis++;
+    tl.querySelector(`[data-id="${c.id}"]`).classList.toggle('off', !ok);
+  });
+  document.querySelectorAll('.era').forEach(sec => { sec.style.display = [...sec.querySelectorAll('.card')].some(c => c.style.display !== 'none') ? '' : 'none'; });
+  document.getElementById('empty').style.display = vis ? 'none' : 'block';
+}
+document.querySelectorAll('.f').forEach(b => b.onclick = () => { document.querySelectorAll('.f').forEach(x => x.classList.remove('active')); b.classList.add('active'); active = b.dataset.f; apply(); });
+q.addEventListener('input', apply);
+
+/* Highlight current card in the timeline while scrolling */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const id = e.target.id.replace('case-', ''); tl.querySelectorAll('.tl-dot').forEach(d => d.classList.toggle('on', d.dataset.id === id)); } }), { rootMargin: '-45% 0px -45% 0px' });
+document.querySelectorAll('.card').forEach(c => io.observe(c));
+
+/* Theme */
+const tb = document.getElementById('theme');
+tb.onclick = () => { const dark = document.documentElement.dataset.theme === 'dark'; document.documentElement.dataset.theme = dark ? 'light' : 'dark'; tb.textContent = dark ? '☾ Scuro' : '☀ Chiaro'; };
+</script>
+</body>
+</html>
